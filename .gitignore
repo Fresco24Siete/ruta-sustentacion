@@ -1,0 +1,4 @@
+# Binarios locales temporales
+backend/ruta-server
+*.log
+.DS_Store

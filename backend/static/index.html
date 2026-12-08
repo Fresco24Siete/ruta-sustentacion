@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruta de Sustentación AVA — Plan Oficial EISI pg1435</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">UIS · EISI · 41333</div>
+        <div>
+          <h1>Ruta de Sustentación — Proyecto AVA</h1>
+          <p class="subtitle">Auditoría, conceptos y plan diario frente al Plan Oficial EISI (<code>pg1435</code>)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="db-status" class="status-pill status-ok" title="Todo tu progreso se guarda en PostgreSQL local">
+          <span class="dot"></span> PostgreSQL activo
+        </span>
+        <button id="theme-toggle" class="btn btn-ghost" type="button" title="Cambiar tema claro/oscuro">
+          ☀️ / 🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- KPI Progress Cards -->
+    <section class="kpi-grid" aria-label="Resumen de progreso">
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Checklist 10 Días</span>
+          <strong id="kpi-tasks-num" class="kpi-num">0 / 0</strong>
+        </div>
+        <div class="progress-track"><div id="kpi-tasks-bar" class="progress-fill fill-emerald" style="width:0%"></div></div>
+        <span id="kpi-tasks-pct" class="kpi-foot">0% completado</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Práctica Oral / Jurado</span>
+          <strong id="kpi-oral-num" class="kpi-num">0 / 0</strong>
+        </div>
+        <div class="progress-track"><div id="kpi-oral-bar" class="progress-fill fill-amber" style="width:0%"></div></div>
+        <span id="kpi-oral-pct" class="kpi-foot">Preguntas de defensa</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Conceptos Dominados</span>
+          <strong id="kpi-concepts-num" class="kpi-num">0 / 24</strong>
+        </div>
+        <div class="progress-track"><div id="kpi-concepts-bar" class="progress-fill fill-blue" style="width:0%"></div></div>
+        <span id="kpi-concepts-pct" class="kpi-foot">0 en repaso</span>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Cambios Defendidos</span>
+          <strong id="kpi-changes-num" class="kpi-num">0 / 7</strong>
+        </div>
+        <div class="progress-track"><div id="kpi-changes-bar" class="progress-fill fill-purple" style="width:0%"></div></div>
+        <span id="kpi-changes-pct" class="kpi-foot">Plan EISI vs. Realidad</span>
+      </div>
+    </section>
+
+    <!-- Important Alert Banner -->
+    <details id="alert-box" class="alert-banner" open>
+      <summary class="alert-summary">
+        <span>⚠️ <strong>¡Regla de Oro para el Día de la Sustentación!</strong> (No mezclar borrador previo con el Plan Oficial EISI <code>pg1435</code>)</span>
+        <span class="alert-toggle-hint">Mostrar / ocultar</span>
+      </summary>
+      <div id="alert-content" class="alert-body"></div>
+    </details>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav" role="tablist">
+      <button class="tab-btn active" data-tab="checklist" type="button">📅 Checklist Día a Día</button>
+      <button class="tab-btn" data-tab="concepts" type="button">🧠 Conceptos a Comprender (24)</button>
+      <button class="tab-btn" data-tab="changes" type="button">⚖️ Qué Cambió vs. Plan EISI (7)</button>
+      <button class="tab-btn" data-tab="compliance" type="button">📊 Qué se Cumplió y Tareas EISI</button>
+      <button class="tab-btn" data-tab="pdf" type="button">📄 Plan Oficial EISI (PDF)</button>
+    </nav>
+
+    <!-- TAB 1: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel active">
+      <div class="toolbar">
+        <div id="day-pills" class="pills-row"></div>
+        <div class="filters-row">
+          <div class="segmented" id="task-filter-group">
+            <button class="seg-btn active" data-filter="all" type="button">Todas</button>
+            <button class="seg-btn" data-filter="pending" type="button">Pendientes</button>
+            <button class="seg-btn" data-filter="done" type="button">Completadas</button>
+            <button class="seg-btn" data-filter="oral" type="button">🎤 Solo Oral / Jurado</button>
+          </div>
+          <input id="task-search" class="search-input" type="search" placeholder="Filtrar tareas (ej. LTI, Hake, DARA, AST, Gemini...)" />
+          <button id="open-new-task" class="btn btn-primary" type="button">+ Nueva tarea</button>
+        </div>
+      </div>
+
+      <!-- Modal / Inline form for adding a custom task -->
+      <form id="new-task-form" class="card new-task-card hidden">
+        <h3>Agregar tarea personalizada a tu preparación</h3>
+        <div class="form-grid">
+          <label>
+            Día / Bloque
+            <select id="new-task-day" class="input-control">
+              <option value="1">Día 1 — Plan EISI y DARA</option>
+              <option value="2">Día 2 — OE1-OE3 y Selección A3.2</option>
+              <option value="3">Día 3 — Redes, Docker y Tailscale</option>
+              <option value="4">Día 4 — Moodle y LTI 1.1 vs 1.3</option>
+              <option value="5">Día 5 — nbgrader, nbexchange y Tornado</option>
+              <option value="6">Día 6 — Cuadernillos, ava_motor y pseudo_uis</option>
+              <option value="7">Día 7 — Telemetría JS, Go y HMAC</option>
+              <option value="8">Día 8 — Microcompetencias y N1/N2/N3</option>
+              <option value="9">Día 9 — Tutor IA, Piloto y Anexo B</option>
+              <option value="10">Día 10 — Simulacro General</option>
+              <option value="11" selected>Día Extra — Tareas Propias Pre-Sustentación</option>
+            </select>
+          </label>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="new-task-oral" />
+            <span>Marcar como pregunta oral / simulacro de jurado (🎤)</span>
+          </label>
+        </div>
+        <label>
+          Qué debes hacer o responder
+          <input type="text" id="new-task-title" class="input-control" required placeholder="Ej. Preparar diapositiva con las cifras DARA-UIS (5.113 registros) y comparación 22948 vs 22967" />
+        </label>
+        <label>
+          Detalles opcionales
+          <textarea id="new-task-details" class="input-control" rows="2" placeholder="Detalles, comandos o puntos clave que no quieres olvidar..."></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" id="cancel-new-task" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar en base de datos</button>
+        </div>
+      </form>
+
+      <div id="days-container" class="days-stack"></div>
+    </section>
+
+    <!-- TAB 2: CONCEPTS -->
+    <section id="tab-concepts" class="tab-panel">
+      <div class="toolbar">
+        <div class="filters-row">
+          <div class="segmented" id="concept-block-group">
+            <button class="seg-btn active" data-block="all" type="button">Todos (24)</button>
+            <button class="seg-btn" data-block="Bloque A" type="button">A · DARA y Pedagogía</button>
+            <button class="seg-btn" data-block="Bloque B" type="button">B · LTI y Redes</button>
+            <button class="seg-btn" data-block="Bloque C" type="button">C · Jupyter y nbexchange</button>
+            <button class="seg-btn" data-block="Bloque D" type="button">D · Motor, Go, BD e IA</button>
+            <button class="seg-btn" data-block="Bloque E" type="button">E · Estadística Anexo B</button>
+          </div>
+          <div class="segmented" id="concept-status-group">
+            <button class="seg-btn active" data-status="all" type="button">Cualquier estado</button>
+            <button class="seg-btn" data-status="pendiente" type="button">⏳ Pendientes</button>
+            <button class="seg-btn" data-status="repasar" type="button">🔄 En repaso</button>
+            <button class="seg-btn" data-status="dominado" type="button">✅ Dominados</button>
+          </div>
+          <input id="concept-search" class="search-input" type="search" placeholder="Buscar término (ej. validez de constructo, Hake, Wilcoxon, SHA-256, XSRF...)" />
+        </div>
+      </div>
+      <div id="concepts-container" class="concepts-grid"></div>
+    </section>
+
+    <!-- TAB 3: CHANGES VS EISI PLAN -->
+    <section id="tab-changes" class="tab-panel">
+      <div class="card section-intro-card">
+        <div class="intro-flex">
+          <div>
+            <h2>Los 7 Puntos que Quedaron Distintos al Plan Oficial EISI (<code>pg1435</code>)</h2>
+            <p class="muted">
+              Recuerda: en el Plan EISI <strong>no es una desviación</strong> no haber usado H5P, Metabase, TLJH o <code>radon</code> porque la selección tecnológica quedó abierta para la Fase 3 (<code>A3.2</code>). Estos <strong>7 puntos</strong> son los únicos ajustes reales frente a <code>pg1435</code>.
+            </p>
+          </div>
+          <label class="quiz-mode-toggle">
+            <input type="checkbox" id="jury-quiz-mode" />
+            <span>🎯 <strong>Modo Simulacro Jurado</strong> (ocultar respuestas)</span>
+          </label>
+        </div>
+      </div>
+      <div id="changes-container" class="changes-stack"></div>
+    </section>
+
+    <!-- TAB 4: COMPLIANCE & EISI ACTIVITIES -->
+    <section id="tab-compliance" class="tab-panel">
+      <div class="card">
+        <h2>1. Veredicto Ejecutivo por Objetivo Específico (<code>OE1</code> – <code>OE4</code>)</h2>
+        <p id="diagnosis-text" class="diagnosis-lead"></p>
+        <div id="objectives-container" class="oe-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Flujo Comparativo: Marco Plan EISI (<code>pg1435</code>) vs. Arquitectura Real en Producción</h2>
+        <div class="arch-compare">
+          <div class="arch-col">
+            <h3>📋 Comprometido en Plan Oficial EISI</h3>
+            <ol class="arch-steps">
+              <li><strong>F1 (OE1):</strong> Análisis de Moodle-UIS, inventario de extensiones/políticas DSI y brechas frente a microcompetencias.</li>
+              <li><strong>F2 (OE2):</strong> Especificación SRS (RF, RNF, Complementarios), criterios de aceptación y matriz de trazabilidad.</li>
+              <li><strong>F3 (OE3):</strong> Diseño C4 + <strong>Selección Tecnológica en Ejecución (A3.2)</strong> + LTI 1.3/AGS + Cuadernos + Tutor LLM + Analítica.</li>
+              <li><strong>F4 (OE4):</strong> Evaluación cohorte 2026-2 (Experimental vs. Control) + Triangulación <strong>50 % Pre/Post · 35 % Trazas · 15 % Compl.</strong></li>
+            </ol>
+          </div>
+          <div class="arch-col arch-col-real">
+            <h3>⚙️ Construido y Desplegado en AVA</h3>
+            <ol class="arch-steps">
+              <li><strong>Entrada Institucional:</strong> Moodle-UIS (<code>lms.uis.edu.co</code>) → Lanzamiento SSO <strong>LTI 1.1 (OAuth 1.0a)</strong>.</li>
+              <li><strong>Borde y Multiusuario:</strong> Caddy 2.8 TLS / <strong>Tailscale Funnel</strong> → JupyterHub 5.5.1 + <code>DockerSpawner</code> (Imagen Alumno aislada de Docente).</li>
+              <li><strong>Capa Didáctica (Semanas 01–12):</strong> <code>nbgrader</code> + <code>nbexchange</code> HTTP + <code>ava_motor.py</code> (XP, quices, AST, SHA-256) + intérprete <code>pseudo_uis.py</code>.</li>
+              <li><strong>Backend, IA y Analítica:</strong> Go 1.25 (tokens HMAC) + Tutor Gemini (<code>3.5-flash</code> → <code>flash-lite</code>) + PostgreSQL 16 (niveles <code>N1/N2/N3</code>) + paneles Tornado (<code>/panel</code> y <code>/panel-docente</code>) + piloto real en curso <code>36074</code> (18 alumnos, 696 intentos).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header-row">
+          <div>
+            <h2>3. Las 18 Actividades Oficiales del Plan EISI (<code>A1.1</code> a <code>A4.5</code>)</h2>
+            <p class="muted">Correspondencia exacta con la Tabla 2 (pp. 16–17) y el diagrama de Gantt (Figura 2, p. 19) del Plan EISI.</p>
+          </div>
+          <div class="segmented" id="phase-filter-group">
+            <button class="seg-btn active" data-phase="all" type="button">Todas (18)</button>
+            <button class="seg-btn" data-phase="F1" type="button">F1 · OE1</button>
+            <button class="seg-btn" data-phase="F2" type="button">F2 · OE2</button>
+            <button class="seg-btn" data-phase="F3" type="button">F3 · OE3</button>
+            <button class="seg-btn" data-phase="F4" type="button">F4 · OE4</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fase / Hito</th>
+                <th>Actividad Oficial EISI</th>
+                <th>Semanas</th>
+                <th>Estado Real</th>
+                <th>Evidencia y Observación</th>
+              </tr>
+            </thead>
+            <tbody id="activities-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Cómo Defender tus Decisiones Tecnológicas (<code>Actividad A3.2</code>)</h2>
+        <p class="muted">Argumentos listos para responder por qué eligieron cada pieza de la arquitectura durante la Fase 3.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Componente (<code>A3.2</code>)</th>
+                <th>Tecnología Elegida en AVA</th>
+                <th>Justificación de Ingeniería frente a Alternativas</th>
+              </tr>
+            </thead>
+            <tbody id="tech-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PDF & MD VIEWER -->
+    <section id="tab-pdf" class="tab-panel">
+      <div class="card pdf-toolbar-card">
+        <div class="pdf-jumps">
+          <span class="jump-label">Saltar en el PDF EISI:</span>
+          <button class="btn btn-sm" data-page="1" type="button">Resumen (p. 1)</button>
+          <button class="btn btn-sm" data-page="4" type="button">Problema y DARA (p. 4)</button>
+          <button class="btn btn-sm" data-page="7" type="button">Objetivos OE1–OE4 (p. 7)</button>
+          <button class="btn btn-sm" data-page="11" type="button">Antecedentes UIS (p. 11)</button>
+          <button class="btn btn-sm" data-page="16" type="button">Tabla 2: A1.1–A4.5 (p. 16)</button>
+          <button class="btn btn-sm" data-page="19" type="button">Cronograma Gantt (p. 19)</button>
+          <button class="btn btn-sm" data-page="25" type="button">Anexo A: DARA (p. 25)</button>
+          <button class="btn btn-sm" data-page="29" type="button">Anexo B: Estadística y PEP (p. 29)</button>
+          <a class="btn btn-sm btn-ghost" href="/files/eisi.pdf" target="_blank" rel="noopener">↗ Abrir PDF aparte</a>
+          <a class="btn btn-sm btn-ghost" href="/files/ruta.md" target="_blank" rel="noopener">↗ Ver RUTA_SUSTENTACION_AVA.md</a>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="pdf-iframe" src="/files/eisi.pdf#page=1" title="Plan Oficial EISI pg1435"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
