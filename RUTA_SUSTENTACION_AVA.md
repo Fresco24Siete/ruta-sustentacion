@@ -8,18 +8,18 @@
 **Plan oficial auditado:** [EISI_2026-05-30_14-31-33_pg1435.pdf](file:///home/bryan/AVA/planandruta/EISI_2026-05-30_14-31-33_pg1435.pdf) *(presentado el 25 de mayo de 2026, radicado `pg1435`)* contrastado contra el repositorio en producción (`HEAD b5821e2`).
 
 > [!IMPORTANT]
-> **¡Cuidado con mezclar los dos PDFs de `planandruta/` el día de la sustentación!**
-> En tu carpeta hay un borrador previo (`PlanTrabajoGrado_...2026-1.pdf`) y el **Plan Oficial EISI (`EISI_2026-05-30_14-31-33_pg1435.pdf`)**. El jurado te evaluará contra el **Plan Oficial EISI (`pg1435`)**, el cual cambió puntos críticos que **te favorecen muchísimo**, pero que no debes confundir:
-> 1. **Cifras del problema:** NO menciones el «30 %–45 % de pérdida» del borrador viejo. El Plan EISI usa **datos reales oficiales de DARA-UIS (5.113 registros, 2015-1 a 2025-2)**: pérdida de **7.8 %** en *Fundamentos de Programación (`22948`)* y **9.4 %** en *POO (`22951`)*, con promedios **3.90 y 3.87 ($\sigma \approx 0.9$)** que rozan el 3.0, frente a **1.9 % de pérdida y promedio 4.23** en *Programación en la Web (`22967`)*.
+> **Puntos Clave del Plan Oficial EISI (`pg1435`) para el Día de la Sustentación**
+> El jurado te evaluará contra el **Plan Oficial EISI (`EISI_2026-05-30_14-31-33_pg1435.pdf`)**. Ten siempre presentes estos 4 ejes oficiales:
+> 1. **Cifras del problema:** El Plan EISI usa **datos reales oficiales de DARA-UIS (5.113 registros, 2015-1 a 2025-2)**: pérdida de **7.8 %** en *Fundamentos de Programación (`22948`)* y **9.4 %** en *POO (`22951`)*, con promedios **3.90 y 3.87 ($\sigma \approx 0.9$)** que rozan el 3.0, frente a **1.9 % de pérdida y promedio 4.23** en *Programación en la Web (`22967`)*.
 > 2. **Objetivos Específicos (`OE1`–`OE4`):** En el Plan EISI siguen el ciclo clásico de ingeniería de sistemas: **OE1 Analizar Moodle-UIS**, **OE2 Establecer Requerimientos (SRS)**, **OE3 Construir la arquitectura seleccionando y justificando las tecnologías durante el proyecto (`A3.2`)** y **OE4 Evaluar en la cohorte 2026-2**.
-> 3. **Libertad tecnológica oficial:** El Plan EISI **eliminó** la obligación de usar *H5P, TLJH, Metabase, Grafana o `radon`*, dejando explícito que las herramientas concretas se eligen y justifican en la **Fase 3 (`A3.2`)**. Por tanto, haber elegido Docker + `nbexchange` + Go + PostgreSQL + Gemini + paneles propios Tornado + `ava_motor`/`pseudo_uis` **cumple literalmente el Plan EISI**.
-> 4. **Microcompetencias:** El Plan EISI ya había eliminado `mCA65` y `mCA14`; solo compromete **4 microcompetencias** (**`mCC87`**, **`mCP17`**, **`mCC103`** y **`mCP88`**).
+> 3. **Libertad tecnológica oficial (`A3.2`):** El Plan EISI deja explícito que las herramientas concretas se eligen y justifican en la **Fase 3 (`A3.2`)**. Por tanto, haber elegido Docker + `nbexchange` + Go + PostgreSQL + Gemini + paneles propios Tornado + `ava_motor`/`pseudo_uis` **cumple literalmente el Plan EISI**.
+> 4. **Microcompetencias oficiales:** El Plan EISI compromete **4 microcompetencias** del PEP (**`mCC87`**, **`mCP17`**, **`mCC103`** y **`mCP88`**).
 
 ---
 
 ## 1. Veredicto Ejecutivo de Cumplimiento frente al Plan Oficial EISI
 
-**Diagnóstico global:** Frente al Plan Oficial EISI (`pg1435`), el proyecto **encaja mucho mejor y tiene menos desviaciones** que frente al borrador inicial, porque toda la arquitectura construida en `/home/bryan/AVA` responde directamente a la **Actividad `A3.2` (selección y justificación tecnológica en ejecución)** y a **`A3.3`–`A3.5` (construcción, contenidos y pruebas de aceptación)**. Los puntos que realmente quedaron **distintos o parciales** frente a lo escrito en `pg1435` se concentran en **7 aspectos muy concretos y fáciles de defender** si los conoces con precisión (detallados en la Sección 3).
+**Diagnóstico global:** Frente al Plan Oficial EISI (`pg1435`), el proyecto **encaja directamente con lo comprometido**, porque toda la arquitectura construida en `/home/bryan/AVA` responde a la **Actividad `A3.2` (selección y justificación tecnológica en ejecución)** y a **`A3.3`–`A3.5` (construcción, contenidos y pruebas de aceptación)**. Los puntos que realmente quedaron **distintos o parciales** frente a lo escrito en `pg1435` se concentran en **7 aspectos muy concretos y fáciles de defender** si los conoces con precisión (detallados en la Sección 3).
 
 | Objetivo Específico del Plan Oficial EISI (`pg1435`) | Nivel de cumplimiento | Estado real (Repositorio + Evidencia Documental) |
 |---|---|---|
@@ -79,7 +79,7 @@ El Plan Oficial EISI define **4 Fases, 4 Hitos y 18 Actividades (`A1.1` a `A4.5`
 
 ## 3. Qué Quedó Distinto al Plan Oficial EISI (Los 7 Puntos Exactos y Cómo Defenderlos)
 
-Como el Plan Oficial EISI dejó abierta la elección de herramientas para la Fase 3 (`A3.2`), **NO tienes que disculparte por no usar H5P, Metabase, TLJH o `radon`** (esas palabras ni siquiera existen en el Plan EISI `pg1435`). En cambio, **estos 7 puntos SÍ cambiaron respecto a `pg1435`** y debes saber justificarlos con total naturalidad:
+Como el Plan Oficial EISI dejó abierta la elección de herramientas para la Fase 3 (`A3.2`), **estos 7 puntos son los ajustes concretos respecto a `pg1435`** que debes saber justificar con total naturalidad:
 
 ### 1. Protocolo LTI: De `LTI 1.3 Advantage` (`§4.6`, `§4.8`, `A3.3`) a `LTI 1.1 (OAuth 1.0a)`
 - **En el Plan EISI:** Se menciona explícitamente conectar Moodle-UIS mediante **LTI 1.3 / LTI Advantage**.
