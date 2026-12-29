@@ -166,8 +166,8 @@ Redactar texto unificado con m\'odulos nativos de Moodle, inventario de plugins,
 \textbf{F1}\newline(\texttt{OE1}) &
 \textbf{1.2 Matriz} \texttt{Capacidades Moodle-UIS $\times$ Microcompetencias} (\texttt{A1.3}) &
 \estparcial\newline($\sim 50\%$) &
-Cat\'alogo PEP (\texttt{mCC87, mCP17, mCC103, mCP88}) y an\'alisis de validez en \path{modelo_microcompetencias.md}. &
-Armar la tabla que cruce m\'odulos nativos de Moodle-UIS contra las 4 microcompetencias (no solo ejercicios AVA). \\
+Cat\'alogo PEP y justificaci\'on del ajuste de 4 a \textbf{3 microcompetencias evaluables en notebooks} (\texttt{mCC87, mCP17, mCC103}) en \path{modelo_microcompetencias.md}. &
+Armar la tabla que cruce m\'odulos nativos de Moodle-UIS y deje sentado el descarte de \texttt{mCP88} por no ser evaluable con notebooks. \\
 \addlinespace[3pt]
 
 \textbf{F1}\newline(\texttt{OE1}) &
@@ -187,8 +187,8 @@ Dar formato SRS codificado (\texttt{RF-xx, RNF-xx, RC-xx}), redactar secci\'on L
 \textbf{F2}\newline(\texttt{OE2}) &
 \textbf{2.2 Matriz de trazabilidad} \texttt{Requerimientos $\leftrightarrow$ Microcompetencias} (\texttt{A2.4}) &
 \estfalta\newline(tabla formal) &
-Mapeo \texttt{Ejercicio $\leftrightarrow$ Microcompetencia} en \path{competencias.json}. &
-Construir la tabla que conecte cada \texttt{RF/RNF/RC} con \texttt{mCC87, mCP17, mCC103, mCP88} y su prueba. \\
+Mapeo \texttt{Ejercicio $\leftrightarrow$ Microcompetencia} en \path{competencias.json} sobre las \textbf{3 microcompetencias en alcance}. &
+Construir la tabla que conecte cada \texttt{RF/RNF/RC} con las \textbf{3 microcompetencias (\texttt{mCC87, mCP17, mCC103})} y su prueba. \\
 \midrule
 
 \textbf{F3}\newline(\texttt{OE3}) &
@@ -300,7 +300,11 @@ Para convertir estos insumos en la secci\'on o documento formal del \textbf{Info
 \end{cajafalta}
 
 \begin{cajacambio}
-Aqu\'i queda fundamentado de ra\'iz el \textbf{Cambio T\'ecnico \#1 (uso de LTI 1.1 OAuth 1.0a en lugar de LTI 1.3 Advantage)} y el \textbf{Cambio T\'ecnico \#2 (persistencia de par\'ametros Basic Outcomes y publicaci\'on autom\'atica de notas en los paneles del AVA en lugar de AGS directo)}: ambos nacieron precisamente como resultado emp\'irico del an\'alisis de restricciones reales de Moodle-UIS en la Fase 1.
+Aqu\'i quedan fundamentados dos ajustes clave frente al Plan:
+\begin{enumerate}
+  \item \textbf{Cambio T\'ecnico \#1 (uso de LTI 1.1 OAuth 1.0a en lugar de LTI 1.3 Advantage):} naci\'o directamente del an\'alisis de restricciones operativas de \texttt{lms.uis.edu.co} en la Fase 1.
+  \item \textbf{Cambio T\'ecnico \#2 (automatizaci\'on de notas en paneles del AVA + infraestructura lista en BD/c\'odigo para Moodle, sin activar el env\'io al gradebook de Moodle):} el sistema dej\'o implementada toda la subida autom\'atica de notas tras \emph{Autograde} (\path{admin_bridge.py}, \path{registrar_notas.py}, \path{notasRepository.go} con \texttt{enviado\_a\_moodle\_en}) y la captura/persistencia de \texttt{lis\_result\_sourcedid} y \texttt{lis\_outcome\_service\_url} en PostgreSQL. Sin embargo, \textbf{no se activ\'o el disparo final hacia el gradebook de Moodle porque en el sal\'on solo particip\'o en el AVA aproximadamente la mitad de los estudiantes (grupo experimental, mientras la otra mitad curs\'o modalidad tradicional)}: escribir notas autom\'aticas en el aula compartida de Moodle habr\'ia alterado el libro de calificaciones institucional para solo la mitad del sal\'on (sumado a que se us\'o un \'unico enlace LTI de acceso para no poblar el aula compartida con 12 enlaces semanales).
+\end{enumerate}
 \end{cajacambio}
 
 \subsection{Entregable F1.2 --- Matriz \texttt{Capacidades de Moodle-UIS $\times$ Microcompetencias} (\texttt{A1.3})}
@@ -313,7 +317,7 @@ Aqu\'i queda fundamentado de ra\'iz el \textbf{Cambio T\'ecnico \#1 (uso de LTI 
 \end{cajatenemos}
 
 \begin{cajafalta}
-En el repositorio actual la tabla cruza \emph{ejercicios de los cuadernillos del AVA $\times$ microcompetencias}, pero la Tabla 2 (\texttt{A1.3}) pide adem\'as la matriz previa del diagn\'ostico: \textbf{capacidades nativas de Moodle-UIS $\times$ las 4 microcompetencias}. Se debe agregar una tabla de cuatro filas (\texttt{mCC87}, \texttt{mCP17}, \texttt{mCC103}, \texttt{mCP88}) contra las columnas: \emph{(1) Evidencia de aprendizaje requerida por el PEP}, \emph{(2) Recursos nativos de Moodle-UIS aplicables (Tarea, Quiz, Foro, LTI)}, \emph{(3) Cobertura nativa (Insuficiente / Parcial)} y \emph{(4) Brecha espec\'ifica que obliga a extender Moodle con el AVA}. En la fila de \texttt{mCP88} conviene anticipar que Moodle s\'i soporta entregas documentales evaluables con r\'ubrica/encuesta, raz\'on coherente con su exclusi\'on posterior del motor autom\'atico de trazas de c\'odigo.
+En el repositorio actual la tabla cruza \emph{ejercicios de los cuadernillos del AVA $\times$ microcompetencias}, pero la Tabla 2 (\texttt{A1.3}) pide adem\'as la matriz previa del diagn\'ostico: \textbf{capacidades nativas de Moodle-UIS $\times$ microcompetencias}. Se debe agregar una tabla contra las columnas: \emph{(1) Evidencia de aprendizaje requerida por el PEP}, \emph{(2) Recursos nativos de Moodle-UIS aplicables (Tarea, Quiz, Foro, LTI)}, \emph{(3) Cobertura nativa (Insuficiente / Parcial)} y \emph{(4) Decisi\'on de alcance para el AVA}. En esta matriz conviene dejar documentada desde el inicio la decisi\'on metodol\'ogica de \textbf{acotar el AVA a 3 microcompetencias (\texttt{mCC87}, \texttt{mCP17} y \texttt{mCC103})}, explicando que \texttt{mCP88} (\emph{investigar y seleccionar fuentes confiables}) se excluy\'o del alcance evaluativo porque \textbf{no era evaluable mediante notebooks interactivos de programaci\'on}.
 \end{cajafalta}
 
 \subsection{Entregable F1.3 --- Acta de Validaci\'on con la DSI y Aprobaci\'on del Director (\texttt{Hito F1})}
@@ -368,7 +372,7 @@ Existe la trazabilidad operativa a nivel de contenido entre los 49 ejercicios ca
 \end{cajatenemos}
 
 \begin{cajafalta}
-Agregar una tabla formal de trazabilidad de ingenier\'ia con las columnas: \textbf{\texttt{ID Requerimiento (RF/RNF/RC)} $\rightarrow$ \texttt{Brecha F1 que resuelve (B1--B6)} $\rightarrow$ \texttt{Microcompetencias beneficiadas (mCC87, mCP17, mCC103, mCP88 o Soporte Transversal)} $\rightarrow$ \texttt{Criterio / Suite de prueba en Fase 3}}. Esto cumple literalmente la regla de la Secci\'on 5.4 del Plan (``ning\'un requerimiento queda desvinculado del prop\'osito did\'actico del proyecto'').
+Agregar una tabla formal de trazabilidad de ingenier\'ia con las columnas: \textbf{\texttt{ID Requerimiento (RF/RNF/RC)} $\rightarrow$ \texttt{Brecha F1 que resuelve (B1--B6)} $\rightarrow$ \texttt{Microcompetencias en alcance beneficiadas (mCC87, mCP17, mCC103 o Soporte Transversal)} $\rightarrow$ \texttt{Criterio / Suite de prueba en Fase 3}}. Esto cumple la regla de la Secci\'on 5.4 del Plan manteniendo total coherencia con el ajuste formal a \textbf{3 microcompetencias evaluables con notebooks}.
 \end{cajafalta}
 
 \newpage
@@ -427,7 +431,7 @@ Higiene documental m\'inima dentro del repositorio antes de empaquetar la versi\
 \begin{itemize}
   \item Actualizar las cifras de cuatro documentos escritos en septiembre (\path{docs/flujo_actual_ava.md}, \path{docs/modelo_microcompetencias.md}, \path{docs/etiquetar_cuadernillo_nuevo.md} y \path{docs/validacion_fase7.md}) para que reflejen las \textbf{12 semanas construidas} y los \textbf{4 ejercicios vivos de \texttt{mCC103} (\texttt{I4})} agregados en noviembre en \texttt{semana\_11} y \texttt{semana\_12}.
   \item Eliminar o mover a una carpeta de hist\'oricos \path{AVA/CONTRATO_JSON_BACKEND.md} (corresponde a la v1 obsoleta).
-  \item Mantener referenciados como mejoras futuras acotadas de institucionalizaci\'on la persistencia SQL de turnos del tutor (\path{AVA/PENDIENTE_TUTOR_IA.md}) y el env\'io XML \texttt{replaceResult} a Moodle cuando se cree un enlace LTI por cuadernillo (\path{AVA/PENDIENTES_AVA.md}).
+  \item Mantener referenciados como pasos acotados para institucionalizaci\'on a curso completo: (a) la persistencia SQL de turnos del tutor (\path{AVA/PENDIENTE_TUTOR_IA.md}), y (b) conectar el disparo HTTP \texttt{replaceResult} hacia Moodle sobre la infraestructura de notas que \textbf{ya qued\'o implementada en c\'odigo y base de datos} (\path{admin_bridge.py}, \path{registrar_notas.py}, \path{estudiantesRepository.go} con \texttt{lis\_result\_sourcedid}/\texttt{lis\_outcome\_service\_url} y \path{notasRepository.go} con \texttt{enviado\_a\_moodle\_en}), la cual deliberadamente no se activ\'o hacia el gradebook de Moodle durante el semestre porque \textbf{solo particip\'o la mitad de los estudiantes del sal\'on} (grupo experimental) y no deb\'ia alterarse el libro oficial compartido con el grupo control.
 \end{itemize}
 \end{cajafalta}
 
@@ -474,7 +478,7 @@ En este apartado se justifica el \textbf{Cambio T\'ecnico \#3 (Infraestructura e
 \end{cajafalta}
 
 \begin{cajacambio}
-Aqu\'i se debe explicar el \textbf{Cambio T\'ecnico \#4 (exclusi\'on de \texttt{mCP88 / I7} del motor autom\'atico de trazas en \path{migracion_v7.sql})}: por validez de constructo, ning\'un \texttt{assert} sobre c\'odigo Python puede medir honestamente la investigaci\'on y selecci\'on de fuentes bibliogr\'aficas confiables, por lo que se marc\'o \texttt{en\_alcance = FALSE} en trazas de c\'odigo para no contaminar el panel docente con un indicador artificial y se evalu\'o mediante el instrumento de percepci\'on al cierre (\'item 11).
+Aqu\'i se debe explicar el \textbf{Cambio T\'ecnico y Metodol\'ogico \#4 (ajuste formal de 4 a 3 microcompetencias evaluadas: \texttt{mCC87}, \texttt{mCP17} y \texttt{mCC103})}: durante la ejecuci\'on se determin\'o que la cuarta microcompetencia del Plan (\texttt{mCP88 / I7} --- \emph{investigar y seleccionar fuentes confiables de informaci\'on}) \textbf{no era evaluable mediante los notebooks interactivos de programaci\'on} (ninguna prueba unitaria o \texttt{assert} de Python puede verificar con validez de constructo la calidad y confiabilidad de fuentes bibliogr\'aficas). Por ello se redujo expl\'icitamente el alcance evaluativo del AVA a \textbf{3 microcompetencias} marcando \texttt{mCP88} con \texttt{en\_alcance = FALSE} en \path{migracion_v7.sql} (quedando mencionada \'unicamente como \'item referencial de autopercepci\'on en la encuesta final, sin forzar indicadores artificiales en los cuadernillos ni en los ex\'amenes Pre/Post).
 \end{cajacambio}
 
 \subsection{Entregable F3.4 --- Reporte de Pruebas de Integraci\'on y de Aceptaci\'on (\texttt{A3.5})}
@@ -597,7 +601,7 @@ Para cerrar las actividades \texttt{A4.4} y \texttt{A4.5} en el \textbf{Libro Fi
   \item \textbf{Ejecuci\'on completa del Plan Estad\'istico (\texttt{Anexo B.5}):}
   \begin{itemize}
     \item Verificaci\'on de normalidad (Shapiro--Wilk) y reporte de descriptivos no param\'etricos (mediana, rango intercuart\'ilico, media y desviaci\'on est\'andar) global y por microcompetencia (\texttt{mCC87, mCP17, mCC103}).
-    \item \textbf{Prueba $U$ de Mann--Whitney} inter-grupo en el Pre-Test (confirmando equivalencia basal sin diferencias significativas) y en el Post-Test / ganancia / percepci\'on Likert (\'items comunes \texttt{1--14}, incluyendo \texttt{mCP88}) y nota definitiva del curso (\texttt{VD1}).
+    \item \textbf{Prueba $U$ de Mann--Whitney} inter-grupo en el Pre-Test (confirmando equivalencia basal sin diferencias significativas) y en el Post-Test / ganancia sobre las \textbf{3 microcompetencias en alcance (\texttt{mCC87, mCP17, mCC103})}, as\'i como en la percepci\'on Likert (\'items comunes \texttt{1--14}) y nota definitiva del curso (\texttt{VD1}).
     \item \textbf{Prueba de rangos con signo de Wilcoxon} intra-grupo (Pre vs.\ Post dentro del Grupo Experimental AVA y dentro del Grupo Control).
     \item \textbf{Tama\~nos del efecto:} $r$ de Rosenthal ($r = Z/\sqrt{N}$) y $\delta$ de Cliff interpretados con umbrales de magnitud de Cohen, m\'as la \textbf{Ganancia Normalizada de Hake} $g = (\text{post}-\text{pre})/(\text{m\'ax}-\text{pre})$ individual y por grupo/microcompetencia.
   \end{itemize}
@@ -610,7 +614,7 @@ Para cerrar las actividades \texttt{A4.4} y \texttt{A4.5} en el \textbf{Libro Fi
     \item Contrastar los resultados del examen cerrado de selecci\'on m\'ultiple con la literatura prevista desde el propio Plan, especialmente \textbf{Serevi\v{c}ien\.{e} et al.\ (2024) \texttt{[13]}}: la ense\~nanza tradicional suele obtener ligera ventaja en pruebas te\'oricas cerradas puntuales, mientras que el ecosistema ABP/AVA promueve pr\'actica constante semanal ($g \approx 0.50$, rango de efectividad media-alta de Hake), alta valoraci\'on del acompa\~namiento socr\'atico con IA ($84.6\%$ de uso sin sustituci\'on del razonamiento) y consolidaci\'on de h\'abito de estudio sostenido m\'as all\'a del efecto novedad.
     \item Evaluar una por una las \textbf{5 amenazas a la validez del \texttt{Anexo B.4}} (efecto novedad con datos del \'item 13 y pregunta \texttt{4.2}; sesgo docente; contaminaci\'on; maduraci\'on; diferencias iniciales).
   \end{itemize}
-  \item \textbf{Conclusiones por Objetivo Espec\'ifico (\texttt{OE1--OE4}) y Recomendaciones de Institucionalizaci\'on en la EISI-UIS:} cerrar con una hoja de ruta concreta de cuatro puntos para la siguiente cohorte de \texttt{41333}: (i) completar los cuadernillos de las semanas \texttt{13} a \texttt{16}; (ii) persistir las consultas del Tutor IA en PostgreSQL e imponer la cuota en Go; (iii) configurar en Moodle-UIS un enlace LTI por cuadernillo para activar la sincronizaci\'on autom\'atica \texttt{replaceResult} al gradebook institucional; y (iv) desplegar el stack Docker Compose en una m\'aquina virtual institucional de la EISI/DSI mediante \path{servidor/instalar.sh}.
+  \item \textbf{Conclusiones por Objetivo Espec\'ifico (\texttt{OE1--OE4}) y Recomendaciones de Institucionalizaci\'on en la EISI-UIS:} cerrar con una hoja de ruta concreta de cuatro puntos para cuando el AVA se adopte con el \textbf{100\% de los estudiantes del sal\'on} (ya sin divisi\'on experimental/control): (i) completar los cuadernillos de las semanas \texttt{13} a \texttt{16}; (ii) persistir las consultas del Tutor IA en PostgreSQL e imponer la cuota en Go; (iii) activar el disparo final \texttt{replaceResult} hacia el gradebook de Moodle sobre la persistencia de notas y \emph{Basic Outcomes} que ya qued\'o construida en el c\'odigo (\texttt{lis\_result\_sourcedid}, \texttt{lis\_outcome\_service\_url} y \texttt{enviado\_a\_moodle\_en}), configurando un enlace LTI por cuadernillo; y (iv) desplegar el stack Docker Compose en una m\'aquina virtual institucional de la EISI/DSI mediante \path{servidor/instalar.sh}.
 \end{enumerate}
 \end{cajafalta}
 
