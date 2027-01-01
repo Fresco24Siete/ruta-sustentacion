@@ -22,5 +22,4 @@ Repositorio de preparación, seguimiento y entregables metodológicos del Trabaj
   - [EISI_2026-05-30_14-31-33_pg1435.pdf](./EISI_2026-05-30_14-31-33_pg1435.pdf) — Plan Oficial de Trabajo de Grado radicado en la EISI.
   - [RUTA_SUSTENTACION_AVA.md](./RUTA_SUSTENTACION_AVA.md) — Guía de estudio y auditoría para sustentación.
   - [ESTADO_ENTREGABLES_Y_CAMBIOS_AVA.md](./ESTADO_ENTREGABLES_Y_CAMBIOS_AVA.md) — Matriz consolidada de cumplimiento y registro de cambios.
-  - [ENTREGABLES_METODOLOGIA_AVA.pdf](./ENTREGABLES_METODOLOGIA_AVA.pdf) ([fuente `.tex`](./ENTREGABLES_METODOLOGIA_AVA.tex)) — Inventario metodológico general.
 - **Aplicación local de seguimiento:** [docker-compose.yml](./docker-compose.yml) y [backend/](./backend/) *(montan `RUTA_SUSTENTACION_AVA.md` y `EISI_2026-05-30_14-31-33_pg1435.pdf` desde la raíz)*.
