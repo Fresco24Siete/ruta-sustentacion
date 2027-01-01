@@ -101,6 +101,13 @@ CREATE TABLE IF NOT EXISTS change_progress (
 	notes TEXT NOT NULL DEFAULT '',
 	updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS study_path_progress (
+	id INT PRIMARY KEY,
+	status VARCHAR(16) NOT NULL DEFAULT 'pendiente' CHECK (status IN ('pendiente', 'en_curso', 'dominado')),
+	notes TEXT NOT NULL DEFAULT '',
+	updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 `
 	if _, err := db.Exec(schema); err != nil {
 		return nil, fmt.Errorf("error aplicando esquema SQL: %w", err)
@@ -240,4 +247,59 @@ func ListChanges(db *sql.DB) ([]ChangeItem, error) {
 		out = append(out, c)
 	}
 	return out, rows.Err()
+}
+
+func SeedStudyPath(db *sql.DB) error {
+	tx, err := db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+
+	for _, l := range DefaultStudyPath() {
+		if _, err := tx.Exec(`
+			INSERT INTO study_path_progress (id, status, notes)
+			VALUES ($1, 'pendiente', '')
+			ON CONFLICT (id) DO NOTHING
+		`, l.ID); err != nil {
+			return fmt.Errorf("error inicializando leccion %d: %w", l.ID, err)
+		}
+	}
+	return tx.Commit()
+}
+
+func ListStudyPath(db *sql.DB) ([]StudyLesson, error) {
+	rows, err := db.Query(`SELECT id, status, notes FROM study_path_progress`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	type prog struct {
+		status string
+		notes  string
+	}
+	byID := make(map[int]prog)
+	for rows.Next() {
+		var id int
+		var st, notes string
+		if err := rows.Scan(&id, &st, &notes); err != nil {
+			return nil, err
+		}
+		byID[id] = prog{status: st, notes: notes}
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	lessons := DefaultStudyPath()
+	for i := range lessons {
+		if p, ok := byID[lessons[i].ID]; ok {
+			lessons[i].Status = p.status
+			lessons[i].Notes = p.notes
+		} else {
+			lessons[i].Status = "pendiente"
+		}
+	}
+	return lessons, nil
 }

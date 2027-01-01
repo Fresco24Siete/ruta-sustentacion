@@ -24,15 +24,18 @@ type AppServer struct {
 }
 
 type StatsSummary struct {
-	TotalTasks        int `json:"total_tasks"`
-	CompletedTasks    int `json:"completed_tasks"`
-	OralTotal         int `json:"oral_total"`
-	OralCompleted     int `json:"oral_completed"`
-	ConceptsTotal     int `json:"concepts_total"`
-	ConceptsDominated int `json:"concepts_dominated"`
-	ConceptsReview    int `json:"concepts_review"`
-	ChangesTotal      int `json:"changes_total"`
-	ChangesMastered   int `json:"changes_mastered"`
+	TotalTasks          int `json:"total_tasks"`
+	CompletedTasks      int `json:"completed_tasks"`
+	OralTotal           int `json:"oral_total"`
+	OralCompleted       int `json:"oral_completed"`
+	ConceptsTotal       int `json:"concepts_total"`
+	ConceptsDominated   int `json:"concepts_dominated"`
+	ConceptsReview      int `json:"concepts_review"`
+	ChangesTotal        int `json:"changes_total"`
+	ChangesMastered     int `json:"changes_mastered"`
+	StudyPathTotal      int `json:"study_path_total"`
+	StudyPathDominated  int `json:"study_path_dominated"`
+	StudyPathInProgress int `json:"study_path_in_progress"`
 }
 
 func getenv(k, def string) string {
@@ -103,11 +106,17 @@ func (s *AppServer) handleGetState(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
 		return
 	}
+	studyPath, err := ListStudyPath(s.db)
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
+		return
+	}
 
 	stats := StatsSummary{
-		TotalTasks:    len(tasks),
-		ConceptsTotal: len(concepts),
-		ChangesTotal:  len(changes),
+		TotalTasks:     len(tasks),
+		ConceptsTotal:  len(concepts),
+		ChangesTotal:   len(changes),
+		StudyPathTotal: len(studyPath),
 	}
 	for _, t := range tasks {
 		if t.Completed {
@@ -132,6 +141,13 @@ func (s *AppServer) handleGetState(w http.ResponseWriter, r *http.Request) {
 			stats.ChangesMastered++
 		}
 	}
+	for _, l := range studyPath {
+		if l.Status == "dominado" {
+			stats.StudyPathDominated++
+		} else if l.Status == "en_curso" {
+			stats.StudyPathInProgress++
+		}
+	}
 
 	writeJSON(w, http.StatusOK, map[string]interface{}{
 		"title":          s.doc.Title,
@@ -144,6 +160,7 @@ func (s *AppServer) handleGetState(w http.ResponseWriter, r *http.Request) {
 		"tech_decisions": s.doc.TechDecisions,
 		"changes":        changes,
 		"concepts":       concepts,
+		"study_path":     studyPath,
 		"tasks":          tasks,
 		"stats":          stats,
 	})
@@ -373,6 +390,53 @@ func (s *AppServer) handleChangeItem(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 }
 
+func (s *AppServer) handleStudyPathItem(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPatch {
+		writeJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "método no permitido"})
+		return
+	}
+	idStr := strings.TrimPrefix(r.URL.Path, "/api/study-path/")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "id inválido"})
+		return
+	}
+	var body struct {
+		Status *string `json:"status"`
+		Notes  *string `json:"notes"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "JSON inválido"})
+		return
+	}
+	if body.Status != nil {
+		st := *body.Status
+		if st != "pendiente" && st != "en_curso" && st != "dominado" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "estado inválido"})
+			return
+		}
+		if _, err := s.db.Exec(`
+			INSERT INTO study_path_progress (id, status, notes, updated_at)
+			VALUES ($1, $2, '', NOW())
+			ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status, updated_at = NOW()
+		`, id, st); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
+			return
+		}
+	}
+	if body.Notes != nil {
+		if _, err := s.db.Exec(`
+			INSERT INTO study_path_progress (id, status, notes, updated_at)
+			VALUES ($1, 'pendiente', $2, NOW())
+			ON CONFLICT (id) DO UPDATE SET notes = EXCLUDED.notes, updated_at = NOW()
+		`, id, *body.Notes); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
+			return
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+}
+
 func (s *AppServer) handleServePDF(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/pdf")
 	w.Header().Set("Content-Disposition", `inline; filename="EISI_2026-05-30_14-31-33_pg1435.pdf"`)
@@ -414,6 +478,9 @@ func main() {
 	if err := SeedParsedDoc(db, doc); err != nil {
 		log.Fatalf("Error sincronizando datos iniciales en PostgreSQL: %v", err)
 	}
+	if err := SeedStudyPath(db); err != nil {
+		log.Fatalf("Error inicializando ruta secuencial en PostgreSQL: %v", err)
+	}
 
 	srv := &AppServer{
 		db:      db,
@@ -430,6 +497,7 @@ func main() {
 	mux.HandleFunc("/api/days/batch", srv.handleDayBatch)
 	mux.HandleFunc("/api/concepts/", srv.handleConceptItem)
 	mux.HandleFunc("/api/changes/", srv.handleChangeItem)
+	mux.HandleFunc("/api/study-path/", srv.handleStudyPathItem)
 	mux.HandleFunc("/files/eisi.pdf", srv.handleServePDF)
 	mux.HandleFunc("/files/ruta.md", srv.handleServeMD)
 	mux.Handle("/", http.FileServer(http.Dir(staticDir)))

@@ -29,7 +29,16 @@
 
   <main class="container main-content">
     <!-- KPI Progress Cards -->
-    <section class="kpi-grid" aria-label="Resumen de progreso">
+    <section class="kpi-grid kpi-grid-5" aria-label="Resumen de progreso">
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Ruta Secuencial</span>
+          <strong id="kpi-path-num" class="kpi-num">0 / 18</strong>
+        </div>
+        <div class="progress-track"><div id="kpi-path-bar" class="progress-fill fill-cyan" style="width:0%"></div></div>
+        <span id="kpi-path-pct" class="kpi-foot">0 en curso</span>
+      </div>
+
       <div class="kpi-card">
         <div class="kpi-head">
           <span class="kpi-label">Checklist 10 Días</span>
@@ -78,15 +87,42 @@
 
     <!-- Navigation Tabs -->
     <nav class="tabs-nav" role="tablist">
-      <button class="tab-btn active" data-tab="checklist" type="button">📅 Checklist Día a Día</button>
-      <button class="tab-btn" data-tab="concepts" type="button">🧠 Conceptos a Comprender (24)</button>
+      <button class="tab-btn active" data-tab="studypath" type="button">🧭 Ruta Secuencial (18)</button>
+      <button class="tab-btn" data-tab="checklist" type="button">📅 Checklist Día a Día</button>
+      <button class="tab-btn" data-tab="concepts" type="button">🧠 Conceptos (24)</button>
       <button class="tab-btn" data-tab="changes" type="button">⚖️ Qué Cambió vs. Plan EISI (7)</button>
       <button class="tab-btn" data-tab="compliance" type="button">📊 Qué se Cumplió y Tareas EISI</button>
       <button class="tab-btn" data-tab="pdf" type="button">📄 Plan Oficial EISI (PDF)</button>
     </nav>
 
+    <!-- TAB 0: SEQUENTIAL CONNECTED STUDY PATH -->
+    <section id="tab-studypath" class="tab-panel active">
+      <div class="toolbar">
+        <div class="studypath-top-row">
+          <div class="segmented" id="study-stage-group">
+            <button class="seg-btn active" data-stage="all" type="button">Todas las etapas (18)</button>
+            <button class="seg-btn" data-stage="1" type="button">1 · Problema y Pedagogía</button>
+            <button class="seg-btn" data-stage="2" type="button">2 · HTTPS y LTI</button>
+            <button class="seg-btn" data-stage="3" type="button">3 · Docker y Redes</button>
+            <button class="seg-btn" data-stage="4" type="button">4 · nbgrader y Motores</button>
+            <button class="seg-btn" data-stage="5" type="button">5 · Telemetría, Go e IA</button>
+            <button class="seg-btn" data-stage="6" type="button">6 · Estadística y Cierre</button>
+          </div>
+          <div class="studypath-actions-row">
+            <input id="study-search" class="search-input" type="search" placeholder="Buscar protocolo o término (ej. OAuth, HMAC, AST, sendBeacon, Hake, Caddy...)" />
+            <button id="study-resume-btn" class="btn btn-primary" type="button">▶ Continuar donde iba</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-layout">
+        <aside id="study-rail" class="study-rail" aria-label="Mapa secuencial de lecciones"></aside>
+        <div id="study-reader" class="study-reader"></div>
+      </div>
+    </section>
+
     <!-- TAB 1: CHECKLIST -->
-    <section id="tab-checklist" class="tab-panel active">
+    <section id="tab-checklist" class="tab-panel">
       <div class="toolbar">
         <div id="day-pills" class="pills-row"></div>
         <div class="filters-row">
