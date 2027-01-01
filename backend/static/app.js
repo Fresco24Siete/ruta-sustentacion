@@ -213,8 +213,9 @@ function renderStudyPath() {
     if (state.studyStage !== "all" && String(l.stage_num) !== String(state.studyStage)) return false;
     if (q) {
       const termsTxt = (l.terms || []).map((t) => `${t.term} ${t.definition}`).join(" ");
+      const topicsTxt = (l.topics_to_study || []).map((tp) => `${tp.topic} ${tp.scope} ${tp.goal}`).join(" ");
       const stepsTxt = (l.protocol_steps || []).join(" ");
-      const hay = `${l.stage_title} ${l.title} ${l.subtitle} ${l.why_it_matters} ${stepsTxt} ${termsTxt} ${l.in_ava} ${l.jury_question} ${l.notes}`.toLowerCase();
+      const hay = `${l.stage_title} ${l.title} ${l.subtitle} ${l.why_it_matters} ${topicsTxt} ${stepsTxt} ${termsTxt} ${l.in_ava} ${l.jury_question} ${l.notes}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -253,12 +254,14 @@ function renderStudyPath() {
             .map((l) => {
               const nodeContent = l.status === "dominado" ? ICONS.check : String(l.id).padStart(2, "0");
               const isActive = l.id === state.selectedLessonId;
+              const totalTopics = (l.topics_to_study || []).length;
+              const checkedCount = (l.checked_topics || []).length;
               return `
                 <button type="button" class="rail-item status-${l.status} ${isActive ? "active" : ""}" data-lesson-id="${l.id}">
                   <span class="rail-node">${nodeContent}</span>
                   <span class="rail-text">
                     <span class="rail-title">${renderInlineMD(l.title)}</span>
-                    <span class="rail-sub">${l.est_minutes} min · ${(l.terms || []).length} términos</span>
+                    <span class="rail-sub">${checkedCount}/${totalTopics} temas · ${l.est_minutes} min</span>
                   </span>
                 </button>
               `;
@@ -274,6 +277,32 @@ function renderStudyPath() {
   const prevLesson = lessons.find((l) => l.id === cur.id - 1);
   const nextLesson = lessons.find((l) => l.id === cur.id + 1);
   const answerShown = state.revealedLessonAnswers.has(cur.id);
+  const checkedSet = new Set(cur.checked_topics || []);
+  const topicsList = cur.topics_to_study || [];
+
+  const topicsHTML = topicsList
+    .map((tp, idx) => {
+      const done = checkedSet.has(idx);
+      const scopeCls =
+        tp.scope.includes("Protocolo") || tp.scope.includes("Teoría")
+          ? "badge-blue"
+          : tp.scope.includes("Proyecto")
+          ? "badge-ok"
+          : "badge-neutral";
+      return `
+      <label class="study-topic-row ${done ? "done" : ""}">
+        <input type="checkbox" class="task-check js-study-topic-check" data-lesson-id="${cur.id}" data-topic-idx="${idx}" ${done ? "checked" : ""} />
+        <div class="study-topic-body">
+          <div class="study-topic-head">
+            <span class="study-topic-name">${renderInlineMD(tp.topic)}</span>
+            <span class="badge ${scopeCls}">${escapeHTML(tp.scope)}</span>
+          </div>
+          <div class="study-topic-goal">${renderInlineMD(tp.goal)}</div>
+        </div>
+      </label>
+    `;
+    })
+    .join("");
 
   const stepsHTML = (cur.protocol_steps || [])
     .map((step) => `<li><div>${renderMultilineMD(step.replace(/^\d+\.\s+/, ""))}</div></li>`)
@@ -335,6 +364,14 @@ function renderStudyPath() {
       <section class="lesson-section">
         <h3>${ICONS.target}<span>Por qué importa en la sustentación</span></h3>
         <p class="why-note">${renderInlineMD(cur.why_it_matters)}</p>
+      </section>
+
+      <section class="lesson-section">
+        <div class="topics-header-row">
+          <h3>${ICONS.check}<span>Temas exactos que debes estudiar en esta secuencia</span></h3>
+          <span class="topics-progress-pill">${checkedSet.size} / ${topicsList.length} estudiados</span>
+        </div>
+        <div class="study-topics-list">${topicsHTML}</div>
       </section>
 
       <section class="lesson-section">
@@ -1013,6 +1050,40 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.body.addEventListener("change", async (e) => {
+    if (e.target.classList.contains("js-study-topic-check")) {
+      const lessonId = Number(e.target.dataset.lessonId);
+      const topicIdx = Number(e.target.dataset.topicIdx);
+      const item = (state.data.study_path || []).find((l) => l.id === lessonId);
+      if (!item) return;
+      const set = new Set(item.checked_topics || []);
+      if (e.target.checked) set.add(topicIdx);
+      else set.delete(topicIdx);
+      const updated = Array.from(set).sort((a, b) => a - b);
+      const total = (item.topics_to_study || []).length;
+      const payload = { checked_topics: updated };
+      if (updated.length > 0 && item.status === "pendiente") {
+        payload.status = "en_curso";
+        item.status = "en_curso";
+      } else if (total > 0 && updated.length === total && item.status !== "dominado") {
+        payload.status = "dominado";
+        item.status = "dominado";
+      }
+      await apiFetch(`/api/study-path/${lessonId}`, {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+      });
+      item.checked_topics = updated;
+      recomputeStatsLocal();
+      renderKPIs();
+      renderStudyPath();
+      showToast(
+        updated.length === total
+          ? `Todos los temas de la Lección ${lessonId} estudiados (dominada)`
+          : `Tema actualizado (${updated.length}/${total})`
+      );
+      return;
+    }
+
     if (e.target.classList.contains("js-task-check")) {
       const id = e.target.dataset.id;
       const completed = e.target.checked;

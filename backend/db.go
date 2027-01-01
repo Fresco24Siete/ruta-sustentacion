@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"log"
 	"time"
@@ -106,8 +107,12 @@ CREATE TABLE IF NOT EXISTS study_path_progress (
 	id INT PRIMARY KEY,
 	status VARCHAR(16) NOT NULL DEFAULT 'pendiente' CHECK (status IN ('pendiente', 'en_curso', 'dominado')),
 	notes TEXT NOT NULL DEFAULT '',
+	checked_topics JSONB NOT NULL DEFAULT '[]'::jsonb,
 	updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE study_path_progress
+	ADD COLUMN IF NOT EXISTS checked_topics JSONB NOT NULL DEFAULT '[]'::jsonb;
 `
 	if _, err := db.Exec(schema); err != nil {
 		return nil, fmt.Errorf("error aplicando esquema SQL: %w", err)
@@ -269,24 +274,33 @@ func SeedStudyPath(db *sql.DB) error {
 }
 
 func ListStudyPath(db *sql.DB) ([]StudyLesson, error) {
-	rows, err := db.Query(`SELECT id, status, notes FROM study_path_progress`)
+	rows, err := db.Query(`SELECT id, status, notes, checked_topics FROM study_path_progress`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 
 	type prog struct {
-		status string
-		notes  string
+		status        string
+		notes         string
+		checkedTopics []int
 	}
 	byID := make(map[int]prog)
 	for rows.Next() {
 		var id int
 		var st, notes string
-		if err := rows.Scan(&id, &st, &notes); err != nil {
+		var rawChecked []byte
+		if err := rows.Scan(&id, &st, &notes, &rawChecked); err != nil {
 			return nil, err
 		}
-		byID[id] = prog{status: st, notes: notes}
+		var checked []int
+		if len(rawChecked) > 0 {
+			_ = json.Unmarshal(rawChecked, &checked)
+		}
+		if checked == nil {
+			checked = []int{}
+		}
+		byID[id] = prog{status: st, notes: notes, checkedTopics: checked}
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -297,8 +311,10 @@ func ListStudyPath(db *sql.DB) ([]StudyLesson, error) {
 		if p, ok := byID[lessons[i].ID]; ok {
 			lessons[i].Status = p.status
 			lessons[i].Notes = p.notes
+			lessons[i].CheckedTopics = p.checkedTopics
 		} else {
 			lessons[i].Status = "pendiente"
+			lessons[i].CheckedTopics = []int{}
 		}
 	}
 	return lessons, nil

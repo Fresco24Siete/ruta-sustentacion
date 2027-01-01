@@ -402,8 +402,9 @@ func (s *AppServer) handleStudyPathItem(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	var body struct {
-		Status *string `json:"status"`
-		Notes  *string `json:"notes"`
+		Status        *string `json:"status"`
+		Notes         *string `json:"notes"`
+		CheckedTopics *[]int  `json:"checked_topics"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "JSON inválido"})
@@ -430,6 +431,17 @@ func (s *AppServer) handleStudyPathItem(w http.ResponseWriter, r *http.Request) 
 			VALUES ($1, 'pendiente', $2, NOW())
 			ON CONFLICT (id) DO UPDATE SET notes = EXCLUDED.notes, updated_at = NOW()
 		`, id, *body.Notes); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
+			return
+		}
+	}
+	if body.CheckedTopics != nil {
+		raw, _ := json.Marshal(*body.CheckedTopics)
+		if _, err := s.db.Exec(`
+			INSERT INTO study_path_progress (id, status, notes, checked_topics, updated_at)
+			VALUES ($1, 'en_curso', '', $2::jsonb, NOW())
+			ON CONFLICT (id) DO UPDATE SET checked_topics = EXCLUDED.checked_topics, updated_at = NOW()
+		`, id, string(raw)); err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
 			return
 		}

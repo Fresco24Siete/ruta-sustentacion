@@ -5,26 +5,34 @@ type TermCard struct {
 	Definition string `json:"definition"`
 }
 
+type StudyTopic struct {
+	Topic string `json:"topic"`
+	Scope string `json:"scope"` // "Teoría / Protocolo", "Proyecto AVA", "Plan / Estadística"
+	Goal  string `json:"goal"`
+}
+
 type StudyLesson struct {
-	ID              int        `json:"id"`
-	StageNum        int        `json:"stage_num"`
-	StageTitle      string     `json:"stage_title"`
-	Title           string     `json:"title"`
-	Subtitle        string     `json:"subtitle"`
-	EstMinutes      int        `json:"est_minutes"`
-	ComesFrom       string     `json:"comes_from"`
-	LeadsTo         string     `json:"leads_to"`
-	BridgeText      string     `json:"bridge_text"`
-	WhyItMatters    string     `json:"why_it_matters"`
-	ProtocolSteps   []string   `json:"protocol_steps"`
-	Terms           []TermCard `json:"terms"`
-	InAva           string     `json:"in_ava"`
-	JuryQuestion    string     `json:"jury_question"`
-	JuryAnswer      string     `json:"jury_answer"`
-	RelatedConcepts []int      `json:"related_concepts"`
-	RelatedChanges  []int      `json:"related_changes"`
-	Status          string     `json:"status"`
-	Notes           string     `json:"notes"`
+	ID              int          `json:"id"`
+	StageNum        int          `json:"stage_num"`
+	StageTitle      string       `json:"stage_title"`
+	Title           string       `json:"title"`
+	Subtitle        string       `json:"subtitle"`
+	EstMinutes      int          `json:"est_minutes"`
+	ComesFrom       string       `json:"comes_from"`
+	LeadsTo         string       `json:"leads_to"`
+	BridgeText      string       `json:"bridge_text"`
+	WhyItMatters    string       `json:"why_it_matters"`
+	TopicsToStudy   []StudyTopic `json:"topics_to_study"`
+	ProtocolSteps   []string     `json:"protocol_steps"`
+	Terms           []TermCard   `json:"terms"`
+	InAva           string       `json:"in_ava"`
+	JuryQuestion    string       `json:"jury_question"`
+	JuryAnswer      string       `json:"jury_answer"`
+	RelatedConcepts []int        `json:"related_concepts"`
+	RelatedChanges  []int        `json:"related_changes"`
+	Status          string       `json:"status"`
+	Notes           string       `json:"notes"`
+	CheckedTopics   []int        `json:"checked_topics"`
 }
 
 func DefaultStudyPath() []StudyLesson {
@@ -43,6 +51,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 2 · Moodle-UIS 4.4, Cededuis y las 6 Brechas",
 			BridgeText:   "Con el problema demostrado en datos (abstracción algorítmica y dispersión cercana a 3.0), el paso lógico es evaluar qué ofrece hoy Moodle-UIS 4.4 para atacarlo y dónde se queda corto.",
 			WhyItMatters: "El jurado suele preguntar: «Si la pérdida en Fundamentos es solo 7.8 %, ¿por qué construir un AVA?». La respuesta está en la dispersión de notas (σ ≈ 0.90) y el contraste contra Programación Web (1.9 % de pérdida y media 4.23): el cuello de botella real es la abstracción algorítmica en primer año.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Cifras exactas DARA-UIS (5.113 registros, 2015-1 a 2025-2)", Scope: "Plan / Estadística", Goal: "Recordar sin dudar: Fundamentos 22948 (7.8 %, 3.90, σ=0.91), POO 22951 (9.4 %, 3.87, σ=0.85) y Web 22967 (1.9 %, 4.23, σ=0.60)."},
+				{Topic: "Interpretación de promedio + desviación estándar (σ)", Scope: "Teoría / Protocolo", Goal: "Explicar por qué un promedio de 3.87 con σ ≈ 0.90 significa que muchos estudiantes aprueban raspando 3.0 con vacíos conceptuales."},
+				{Topic: "Contexto de la asignatura 41333 y modalidad Práctica en la Docencia", Scope: "Plan / Estadística", Goal: "Ubicar 41333 en 2.º semestre de Ing. en IA (1.ª cohorte 2025-2 → 2026-1) y diferenciar los dos cursos reales de Barranca (28053 pruebas vs. 36074 estudio)."},
+				{Topic: "Planeación académica oficial del docente (16 semanas / 32 sesiones / 144 h)", Scope: "Proyecto AVA", Goal: "Identificar la progresión temática (fundamentos → pseudocódigo/Flowgorithm → control de flujo → NumPy/Pandas → POO/UML) y los talleres prácticos de cada semana."},
+			},
 			ProtocolSteps: []string{
 				"1. La primera cohorte de Ingeniería en IA entró en 2025-2 y cursó 41333 apenas en 2026-1, por lo que no había histórico propio.",
 				"2. Se analizaron **5.113 registros oficiales DARA-UIS (2015-1 a 2025-2)** de asignaturas equivalentes EISI.",
@@ -73,6 +87,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 3 · Pedagogía (ABP, Literate, Socrático) y Microcompetencias PEP",
 			BridgeText:   "Al confirmar que Moodle 4.4 gestiona bien la administración pero no ejecuta código ni analiza errores, definimos los fundamentos pedagógicos y las 3 microcompetencias que el AVA sí debe medir.",
 			WhyItMatters: "La Fase 1 (OE1) no diseña todavía: caracteriza Moodle-UIS como un hecho dado. Tener el concepto oficial de Cededuis (15 de mayo de 2026) demuestra rigor institucional y justifica por qué la arquitectura se construyó como ecosistema externo acoplado por LTI 1.1.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Módulos nativos de Moodle 4.4 y sus límites para programar", Scope: "Teoría / Protocolo", Goal: "Distinguir qué hace cada módulo (Assign, Quiz, H5P, Forum, Gradebook, Competencies, Badges, Logs) y por qué ninguno ejecuta Python ni captura excepciones por celda."},
+				{Topic: "Concepto de viabilidad técnica de Cededuis (15 de mayo de 2026)", Scope: "Proyecto AVA", Goal: "Citar con precisión qué confirmó Jorge Iván Torres Camacho: Moodle 4.4, sandbox/H5P/badges viables de inmediato vs. LTI 1.3/AGS, JupyterHub e IA sujetos a validación central."},
+				{Topic: "Contraste entre jueces caja negra (CodeRunner / VPL) y notebooks interactivos", Scope: "Teoría / Protocolo", Goal: "Explicar que CodeRunner/VPL no están en Moodle-UIS y además solo evalúan entrada/salida sin narrativa literate, diagramas ni trazas intermedias."},
+				{Topic: "Las 6 brechas codificadas (B1 a B6) y su trazabilidad a módulos AVA", Scope: "Proyecto AVA", Goal: "Enumerar en orden las 6 brechas (B1 ejecución, B2 pseudocódigo, B3 autocalificación, B4 tutor socrático, B5 trazas/3 microcompetencias, B6 gamificación/percepción)."},
+			},
 			ProtocolSteps: []string{
 				"1. **Cededuis (Jorge Iván Torres Camacho, 15-may-2026)** confirmó que `lms.uis.edu.co` corre **Moodle 4.4**.",
 				"2. Viables de inmediato en Moodle 4.4: curso piloto/sandbox, **H5P** (multimedia/quices HTML5), insignias (*Badges*) y seguimiento de finalización.",
@@ -103,6 +123,13 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 4 · Protocolos Web: HTTPS, Caddy y Tailscale Funnel",
 			BridgeText:   "Sabiendo qué experiencia pedagógica debemos entregar y qué 3 microcompetencias medir, pasamos ahora a la ingeniería: cómo conectamos de forma segura Moodle-UIS con nuestro servidor AVA por Internet.",
 			WhyItMatters: "Conecta la ingeniería de software con la modalidad Práctica en la Docencia. Además te prepara para defender uno de los cambios más visibles frente al plan: pasar de 4 a 3 microcompetencias por validez de constructo.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Pensamiento Computacional (Wing, 2006) y Programación Literate (Knuth, 1984)", Scope: "Teoría / Protocolo", Goal: "Definir ambos conceptos en 2 frases y conectarlos con la estructura de un cuadernillo Jupyter."},
+				{Topic: "ABP (Barrows, 1986) y lectura matizada de Serevičienė et al. (2024)", Scope: "Teoría / Protocolo", Goal: "Explicar por qué el ABP no siempre gana en exámenes cerrados (+13 % tradicional), pero sí en nota integral (8.00 vs. 7.50) y estudiantes con baja motivación (p=0.056)."},
+				{Topic: "Andamiaje socrático en IA educativa (Denny et al., 2024)", Scope: "Teoría / Protocolo", Goal: "Explicar el riesgo de sustitución cognitiva con LLMs y cómo el andamiaje progresivo (3 pistas + 5 pasos socráticos) lo mitiga."},
+				{Topic: "Taxonomía PEP (mCC vs. mCP), validez de constructo y exclusión de mCP88", Scope: "Proyecto AVA", Goal: "Diferenciar mCC87 (I3), mCP17 (I1) y mCC103 (I4) frente a mCP88 (I7), justificando migracion_v6.sql y migracion_v7.sql."},
+				{Topic: "Antecedentes UIS y gestión transversal con Scrum (§5.1 del Plan)", Scope: "Plan / Estadística", Goal: "Contrastar los 4 antecedentes UIS (Estadística II + 3 de Ing. Química) con nuestro vacío y aclarar que Scrum gestiona ambos planos (ingeniería + evaluación) en sprints quincenales."},
+			},
 			ProtocolSteps: []string{
 				"1. **Pensamiento Computacional (Wing, 2006):** descomponer problemas y abstraer variables antes de escribir sintaxis.",
 				"2. **Programación *Literate* (Knuth, 1984):** unir prosa, diagramas, trazas y código ejecutable en un solo cuaderno (ventaja de Jupyter sobre CodeRunner).",
@@ -137,6 +164,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 5 · Protocolo LTI 1.1 (OAuth 1.0a) vs. LTI 1.3 (OIDC/JWT)",
 			BridgeText:   "Ya tenemos un canal HTTPS seguro que entrega la petición al JupyterHub preservando `X-Forwarded-Proto: https`. Ahora veamos el protocolo exacto que viaja dentro de ese POST: **LTI 1.1**.",
 			WhyItMatters: "Sin entender Reverse Proxy + terminación TLS + `X-Forwarded-Proto`, es imposible explicar cómo funciona el despliegue dual (VPS público o PC del profesor detrás de NAT) ni por qué un proxy mal configurado rompe OAuth con `401 Invalid oauth_signature`.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Modelo cliente-servidor HTTP/HTTPS y terminación TLS", Scope: "Teoría / Protocolo", Goal: "Explicar cómo funciona el cifrado TLS en el puerto 443 y qué significa 'terminar TLS' en el proxy inverso antes de hablar por HTTP interno."},
+				{Topic: "Qué es un Reverse Proxy y cómo Caddy automatiza ACME / Let's Encrypt", Scope: "Teoría / Protocolo", Goal: "Justificar por qué Caddy es la única puerta pública (80/443) y cómo renueva certificados digitales sin intervención manual."},
+				{Topic: "NAT, túneles seguros y Tailscale Funnel", Scope: "Teoría / Protocolo", Goal: "Explicar cómo publicar un servidor ubicado dentro de una red universitaria sin IP pública ni apertura de puertos en la DSI."},
+				{Topic: "Cabecera X-Forwarded-Proto y error 401 Invalid oauth_signature", Scope: "Proyecto AVA", Goal: "Trazar qué ocurre en `servidor/Caddyfile.tunel` si falta `header_up X-Forwarded-Proto https` y por qué rompe la firma de Moodle."},
+			},
 			ProtocolSteps: []string{
 				"1. El navegador del estudiante envía una petición **HTTPS (puerto 443)** hacia el dominio del AVA (`jupyteruisproyecto.duckdns.org` o `*.ts.net`).",
 				"2. **Modo público:** **Caddy 2.8** actúa como *Reverse Proxy*, obtiene y renueva automáticamente el certificado TLS vía **ACME / Let's Encrypt**, descifra TLS y reenvía el tráfico HTTP interno a `jupyterhub:8000`.",
@@ -167,6 +200,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 6 · Cookies SameSite=None, CSP frame-ancestors y protección XSRF",
 			BridgeText:   "Una vez JupyterHub verifica la firma OAuth 1.0a del `POST /hub/lti/launch` y crea la sesión del usuario, el navegador debe guardar una cookie de sesión. Ahí aparece el siguiente reto de seguridad web: **cookies entre dominios e iframes**.",
 			WhyItMatters: "Esta es casi con seguridad una pregunta obligada del jurado porque el Plan menciona LTI 1.3 y en producción usamos LTI 1.1. Dominar las diferencias exactas de protocolo (OAuth 1.0a vs OIDC/JWT/JWKS) te hace sonar como ingeniero senior.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Flujo exacto de un lanzamiento LTI 1.1 (POST firmado con OAuth 1.0a)", Scope: "Teoría / Protocolo", Goal: "Explicar paso a paso qué parámetros manda Moodle (user_id, email, context_id, roles) y cómo se calcula y verifica la firma HMAC-SHA1."},
+				{Topic: "Protección anti-replay: oauth_nonce, oauth_timestamp y sincronía NTP (±30 s)", Scope: "Teoría / Protocolo", Goal: "Explicar qué es un ataque de repetición y por qué un desfase >30 s del reloj del servidor rechaza lanzamientos LTI."},
+				{Topic: "Arquitectura de LTI 1.3 Advantage (OIDC, JWT RS256 y JWKS)", Scope: "Teoría / Protocolo", Goal: "Contrastar criptografía simétrica (secreto compartido en 1.1) vs. asimétrica (llaves RSA públicas JWKS y client_id en 1.3)."},
+				{Topic: "Implementación real de LTIRoleAuthenticator en JupyterHub", Scope: "Proyecto AVA", Goal: "Revisar `hub_config/jupyterhub_config.py` líneas 83–185 y argumentar por qué LTI 1.1 destrabó el despliegue sin registro global en Moodle-UIS."},
+			},
 			ProtocolSteps: []string{
 				"1. El usuario hace clic en la actividad *Herramienta externa* dentro de Moodle-UIS (`lms.uis.edu.co`).",
 				"2. Moodle genera un formulario HTML oculto que hace `POST` automático a `https://<ava>/hub/lti/launch` con claims del usuario: `user_id`, `lis_person_contact_email_primary`, `context_id` (curso), `roles` (`Instructor` o `Learner`).",
@@ -197,6 +236,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 7 · Retorno de notas: LTI Basic Outcomes vs. AGS",
 			BridgeText:   "Con el estudiante autenticado y navegando de forma segura dentro del AVA, cerramos el bloque de protocolo LTI entendiendo cómo viajan las calificaciones de vuelta hacia Moodle (o hacia nuestros paneles).",
 			WhyItMatters: "Explica un fallo clásico real de Moodle + JupyterHub (bucle `405 Method Not Allowed` o pantallas en blanco en Safari) y muestra dominio de seguridad web moderna (CSP, SameSite, XSRF).",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Cookies first-party vs. third-party y atributo SameSite (Strict / Lax / None; Secure)", Scope: "Teoría / Protocolo", Goal: "Explicar por qué un iframe entre dos dominios descarta cookies si falta SameSite=None; Secure y por qué Safari ITP bloquea cookies de terceros igualmente."},
+				{Topic: "Clickjacking y cabecera Content-Security-Policy: frame-ancestors", Scope: "Teoría / Protocolo", Goal: "Explicar cómo restringimos el embebido exclusivamente a `https://lms.uis.edu.co` reemplazando `X-Frame-Options`."},
+				{Topic: "Ataques CSRF / XSRF y defensa con token _xsrf en Tornado", Scope: "Teoría / Protocolo", Goal: "Explicar qué es una petición forjada entre sitios y cómo `custom.js` y `formgrader_ayuda.js` envían `X-XSRFToken` en cada POST."},
+				{Topic: "Decisión operativa: Contenedor de lanzamiento 'Ventana nueva' en Moodle", Scope: "Proyecto AVA", Goal: "Justificar por qué la guía de despliegue configura Moodle en Ventana nueva para garantizar compatibilidad universal en el laboratorio."},
+			},
 			ProtocolSteps: []string{
 				"1. Cuando Moodle incrusta el AVA en un `<iframe>`, el navegador ve dos dominios distintos: `lms.uis.edu.co` y el dominio del AVA (*contexto cross-site*).",
 				"2. **CSP `frame-ancestors`:** En Caddy se elimina `X-Frame-Options` y se envía `Content-Security-Policy: frame-ancestors 'self' https://lms.uis.edu.co` para evitar *clickjacking* y autorizar solo a Moodle-UIS.",
@@ -226,6 +271,11 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 8 · Topología de Redes Docker e iptables vs. ufw",
 			BridgeText:   "Con el borde web y el protocolo LTI dominados, entramos ahora al interior del servidor AVA: cómo se aíslan los contenedores y las redes para que ningún estudiante pueda tocar la base de datos ni las soluciones.",
 			WhyItMatters: "Responde directamente al Punto Distinto #2. El jurado debe ver que NO fue una omisión técnica sino una decisión metodológica y arquitectónica impecable respaldada por código ya implementado.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Protocolo LTI 1.1 Basic Outcomes (replaceResult XML + OAuth) vs. AGS (LTI 1.3)", Scope: "Teoría / Protocolo", Goal: "Explicar el rol de `lis_result_sourcedid` y `lis_outcome_service_url`, y la limitación de 1 enlace LTI = 1 columna en LTI 1.1."},
+				{Topic: "Flujo automatizado de notas ya implementado en AVA", Scope: "Proyecto AVA", Goal: "Trazar cómo `admin_bridge.py` envuelve `AutogradeHandler.post` y llama a `registrar_notas.py` → `notasRepository.go` protegiendo `enviado_a_moodle_en`."},
+				{Topic: "Justificación experimental de no escribir al Gradebook compartido en 2026-2", Scope: "Plan / Estadística", Goal: "Explicar con claridad que solo medio salón participó en el AVA (experimental vs. control) y cómo se activa en el futuro para cohorte completa."},
+			},
 			ProtocolSteps: []string{
 				"1. En LTI 1.3 las notas regresan por **AGS** (API REST OAuth2). En LTI 1.1 el estándar equivalente es **Basic Outcomes (`replaceResult`)**, un POST XML firmado con OAuth 1.0a.",
 				"2. Moodle envía en el lanzamiento del estudiante dos campos: `lis_result_sourcedid` (ID de la casilla del libro de notas) y `lis_outcome_service_url` (`https://lms.uis.edu.co/ava/mod/lti/service.php`).",
@@ -259,6 +309,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 9 · JupyterHub, DockerSpawner, Doble Imagen e idle-culler",
 			BridgeText:   "Con las dos redes Docker protegiendo PostgreSQL, ahora vemos cómo **JupyterHub** orquesta dinámicamente un contenedor aislado por cada persona según su rol de Moodle.",
 			WhyItMatters: "Un ataque obvio en un curso de programación es que un estudiante ejecute Python intentando escanear la red o conectarse a PostgreSQL. Esta arquitectura responde con defensa en profundidad real.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Redes bridge en Docker, DNS interno y bandera internal: true", Scope: "Teoría / Protocolo", Goal: "Explicar cómo los contenedores se hablan por nombre de servicio sin exponer puertos y qué restringe `internal: true`."},
+				{Topic: "Por qué Docker ports se salta el firewall ufw (cadenas iptables)", Scope: "Teoría / Protocolo", Goal: "Explicar el hallazgo real del proyecto donde el puerto 8080 respondió desde Internet con ufw activo y cómo se eliminó quitando `ports:`."},
+				{Topic: "Mapa de los 5 contenedores base y separación de las 2 redes", Scope: "Proyecto AVA", Goal: "Dibujar de memoria qué servicios están en `moodle_jupyter_net`, cuáles en `backend_db_net` y por qué ni siquiera JupyterHub toca PostgreSQL."},
+				{Topic: "Lectura del Diagrama C4 Nivel 2 (Contenedores)", Scope: "Proyecto AVA", Goal: "Revisar [05_DISENO_ARQUITECTONICO_Y_DIAGRAMAS_C4.md](file:///home/bryan/ruta-sustentacion-ava/entregables_por_fase/fase_3_construccion/05_DISENO_ARQUITECTONICO_Y_DIAGRAMAS_C4.md) para narrar toda la arquitectura en 60 segundos."},
+			},
 			ProtocolSteps: []string{
 				"1. El stack permanente corre **5 contenedores base**: `caddy`, `jupyterhub`, `nbexchange`, `api_go` y `postgres-database` + contenedores dinámicos por usuario.",
 				"2. **Red 1 (`moodle_jupyter_net`):** comunica Caddy, Hub, `nbexchange`, `api_go` y los contenedores de estudiantes/docentes por DNS interno (`api_go:8080`, `nbexchange:9000`).",
@@ -288,6 +344,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 10 · nbgrader + nbexchange HTTP (intercambio multi-contenedor)",
 			BridgeText:   "El aislamiento en contenedores separados resuelve la seguridad, pero crea un problema nuevo: `nbgrader` clásico espera una carpeta `/exchange` compartida en disco. Eso nos lleva directo a **`nbexchange` por HTTP**.",
 			WhyItMatters: "Explica por qué elegimos `JupyterHub + DockerSpawner + nbclassic` frente a Google Colab o TLJH (Actividad A3.2) y cómo evitamos que un estudiante vea `/opt/plantillas` con las soluciones.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Arquitectura de JupyterHub: Hub, Proxy, Authenticator, Spawner y auth_state", Scope: "Teoría / Protocolo", Goal: "Distinguir qué hace cada componente cuando un usuario entra desde Moodle hasta que ve su notebook."},
+				{Topic: "Contenedores efímeros (remove=True) vs. volúmenes persistentes y límites cgroups (RAM)", Scope: "Teoría / Protocolo", Goal: "Explicar cómo `ava-trabajo-{username}` conserva el trabajo aunque `idle-culler` apague el contenedor a la hora (3600 s) y cómo los límites 768M/1536M evitan que un bucle infinito tumbe la máquina."},
+				{Topic: "Separación de imágenes Docker (Dockerfile vs. Dockerfile.docente) y cambio de rol", Scope: "Proyecto AVA", Goal: "Explicar por qué `/opt/plantillas` no existe en la imagen de alumno, por qué el alumno no tiene terminal y por qué cambiar de rol destruye el contenedor anterior."},
+				{Topic: "Justificación A3.2: JupyterHub + DockerSpawner + nbclassic vs. Colab / TLJH / JupyterLab 4", Scope: "Proyecto AVA", Goal: "Revisar [06_SELECCION_Y_JUSTIFICACION_TECNOLOGICA_A3_2.md](file:///home/bryan/ruta-sustentacion-ava/entregables_por_fase/fase_3_construccion/06_SELECCION_Y_JUSTIFICACION_TECNOLOGICA_A3_2.md) para defender esta selección con criterios objetivos."},
+			},
 			ProtocolSteps: []string{
 				"1. Tras el login LTI, `LTIRoleAuthenticator` clasifica al usuario en `formgrade-<curso>` (docente, `admin=True`) o `nbgrader-<curso>` (alumno).",
 				"2. **Protección ante cambio de rol:** si un docente entra luego en vista de estudiante, el autenticador **destruye su contenedor previo** para impedir que conserve montado el volumen privilegiado `nbgrader_shared`.",
@@ -322,6 +384,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 11 · Extensiones Tornado, SHA-256 (revisar) y AST (sin_usar)",
 			BridgeText:   "Con el flujo logístico de entregas y autocalificación resuelto por HTTP, miremos qué ocurre **dentro** del cuadernillo y en los puentes Tornado para darle al estudiante práctica formativa inmediata y segura.",
 			WhyItMatters: "Es una de las piezas de ingeniería más sólidas del proyecto: resuelve el problema multi-contenedor de `nbgrader` y explica por qué se vendorizó el cliente `nbexchange_cliente/`.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Ciclo de vida completo de nbgrader (8 pasos) y estructura de celdas", Scope: "Teoría / Protocolo", Goal: "Recitar en orden `source → Generate → release → Release → Fetch → Submit → Collect → Autograde → Feedback` y diferenciar pruebas visibles vs. `INICIO PRUEBAS OCULTAS`."},
+				{Topic: "Por qué nbexchange HTTP sustituye a la carpeta compartida /exchange", Scope: "Teoría / Protocolo", Goal: "Explicar cómo un servicio HTTP autenticado contra JupyterHub evita exponer permisos de disco entre contenedores."},
+				{Topic: "Unificación de identidad con user_id numérico de Moodle (UsuarioAva)", Scope: "Proyecto AVA", Goal: "Explicar por qué `nbexchange/nbexchange_config.py` usa el `user_id` numérico de LTI para que coincida exactamente con `gradebook.db` y PostgreSQL."},
+				{Topic: "Vendorización de nbexchange_cliente/ y versionado seguro _v2.ipynb", Scope: "Proyecto AVA", Goal: "Recordar los dos problemas reales resueltos: el bug de recolección tardía en `collect.py` y el versionado sin sobrescribir trabajo en `entregar_cuadernillo.py`."},
+			},
 			ProtocolSteps: []string{
 				"1. **Ciclo `nbgrader`:** `source/` (con soluciones + `INICIO PRUEBAS OCULTAS`) → **Generate** (genera `release/` limpio) → **Release** (publica) → **Fetch** (alumno descarga) → **Submit** (alumno entrega) → **Collect** → **Autograde** (`gradebook.db`) → **Release Feedback** (HTML).",
 				"2. **Por qué `nbexchange 2.0.2` (HTTP):** en vez de montar `/srv/nbgrader/exchange` en todos los contenedores, `nbexchange` expone una API HTTP autenticada con el token de JupyterHub.",
@@ -352,6 +420,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 12 · Intérprete pseudo_uis.py y puente desde pseudocódigo",
 			BridgeText:   "Ya sabemos cómo `ava_motor.py` aporta gamificación formativa, huellas SHA-256 y verificación AST en Python. Ahora veamos cómo resolvimos el salto inicial de las primeras semanas con **`pseudo_uis.py`**.",
 			WhyItMatters: "Demuestra ingeniería creativa aplicada a pedagogía: cómo dar feedback instantáneo en un archivo `.ipynb` sin dejar la respuesta en texto plano y cómo prohibir constructos (ej. usar `for` donde se pide `NumPy`).",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Qué son las extensiones Tornado (jupyter_server) y el patrón BFF/Bridge", Scope: "Teoría / Protocolo", Goal: "Explicar por qué las llamadas a Go/Gemini pasan por `*_bridge.py` (`@web.authenticated`, `AsyncHTTPClient`) manteniendo secretos fuera del navegador."},
+				{Topic: "Funciones hash criptográficas SHA-256 y uso de sal (salt)", Scope: "Teoría / Protocolo", Goal: "Explicar por qué un hash es unidireccional y cómo `revisar()` valida respuestas de predicción sin escribir la respuesta correcta en el notebook."},
+				{Topic: "Árbol de Sintaxis Abstracta (AST) e introspección con linecache en Python", Scope: "Teoría / Protocolo", Goal: "Explicar cómo `ast.parse()` recorre nodos (`For`, `ListComp`, `Import`) incluso en funciones auxiliares para hacer cumplir `sin_usar()`."},
+				{Topic: "Empaquetado autocontenido (zlib + base64) y separación gamificación vs. nota", Scope: "Proyecto AVA", Goal: "Explicar cómo `constructor.py` incrusta el motor en `ava-motor` y por qué XP/insignias/pistas no alteran la nota de `nbgrader`."},
+			},
 			ProtocolSteps: []string{
 				"1. **Extensiones Tornado (`*_bridge.py`):** se cargan dentro del servidor Jupyter con `@web.authenticated` y `AsyncHTTPClient`. Así el navegador **jamás ve los tokens secretos HMAC** ni las llaves de Gemini; solo habla con su propio servidor local.",
 				"2. **Cuadernillo de archivo único (`constructor.py`):** empaqueta `ava_motor.py`, `pseudo_uis.py` y pistas comprimidos con `zlib + base64` en una celda oculta (`ava-motor`), auto-ejecutada por `custom.js` mediante `user_expressions`.",
@@ -382,6 +456,11 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 13 · Telemetría en custom.js y captura de abandonos (sendBeacon)",
 			BridgeText:   "Con los 12 cuadernillos ejecutándose en el navegador del estudiante, necesitamos saber en qué ejercicio se atasca cada alumno y con qué error exacto. Ahí entra el **pipeline de telemetría**.",
 			WhyItMatters: "La planeación oficial del curso exige trabajar pseudocódigo, Flowgorithm y Python en paralelo desde las primeras semanas. `pseudo_uis.py` es un diferenciador técnico enorme de tu trabajo de grado.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Qué hace un intérprete propio: lexer/parser/evaluador y errores formativos PS01–PS14", Scope: "Teoría / Protocolo", Goal: "Explicar cómo `pseudo_uis.py` ejecuta pseudocódigo UIS, dibuja diagramas SVG, traza variables y traduce 1:1 a Python sin tracebacks crípticos."},
+				{Topic: "Catálogo real de las 12 semanas construidas (44 ejs., 370 pts, 132 pistas)", Scope: "Proyecto AVA", Goal: "Repasar la progresión `semana_01` a `semana_12` y saber explicar qué temas quedan en `semana_13`–`16` (BD/redes, TSP/PSO, redes neuronales, árboles)."},
+				{Topic: "Aseguramiento de calidad curricular: build.py, verificar.py y estimar_tiempo.py", Scope: "Proyecto AVA", Goal: "Explicar el recorte pedagógico a ~35 min desde la semana 3 y cómo `verificar.py` prueba cada cuadernillo en kernel limpio."},
+			},
 			ProtocolSteps: []string{
 				"1. Un novato que aprende lógica algorítmica se bloquea con *tracebacks* crípticos en inglés de Python (`IndentationError`, `TypeError`).",
 				"2. **`pseudo_uis.py` (4.041 líneas, cubierto por 2.724 líneas de tests):** interpreta pseudocódigo en sintaxis UIS directamente en Jupyter.",
@@ -414,6 +493,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 14 · Tokens Propios HMAC-SHA256 e Identidad Verificada",
 			BridgeText:   "Ya vimos cómo viaja el evento JSON desde el navegador hasta `api_go`. Pero ¿cómo garantizamos que un estudiante malicioso no falsifique ese POST para enviar notas o borrar datos de otro compañero? Eso lo resuelve **HMAC-SHA256**.",
 			WhyItMatters: "La captura de `sin_validar` (abandonos tras errores) mediante `sendBeacon` es uno de los mayores diferenciales frente a Moodle Logs y una pregunta frecuente en sustentaciones técnicas.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Eventos de Jupyter nbclassic (execute.CodeCell / finished_execute.CodeCell)", Scope: "Teoría / Protocolo", Goal: "Explicar cómo `custom.js` intercepta ejecuciones sin que el estudiante haga nada especial."},
+				{Topic: "Almacenamiento localStorage y reencolado ante fallos de red", Scope: "Teoría / Protocolo", Goal: "Explicar cómo se acumulan errores de sintaxis/tipo previos a ejecutar `test_ejercicio_N` sin perder telemetría."},
+				{Topic: "API navigator.sendBeacon() y evento beforeunload del navegador", Scope: "Teoría / Protocolo", Goal: "Explicar por qué un `fetch()` normal se cancela al cerrar la pestaña mientras `sendBeacon()` sí logra despachar el evento `sin_validar`."},
+				{Topic: "Diferencia pedagógica entre passed, failed y sin_validar + almacenamiento append-only", Scope: "Proyecto AVA", Goal: "Trazar el recorrido completo hasta `exercise_attempts` y `attempt_errors` y citar los 79/79 casos de `INFORME_TELEMETRIA.md`."},
+			},
 			ProtocolSteps: []string{
 				"1. `custom.js` escucha los eventos nativos de Jupyter `execute.CodeCell` y `finished_execute.CodeCell`.",
 				"2. Cuando el estudiante ejecuta su celda de solución y obtiene un error (`SyntaxError`, `NameError`, `TypeError`), `custom.js` **acumula ese error en `localStorage`** asociado al ejercicio.",
@@ -443,6 +528,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 15 · PostgreSQL (v2–v7), Resolución por JOIN y Algoritmo N1/N2/N3",
 			BridgeText:   "Con la telemetría entrando de forma confiable, íntegra y sin posibilidad de suplantación a PostgreSQL, veamos el corazón analítico: **cómo se transforman los intentos crudos en niveles `N1/N2/N3`**.",
 			WhyItMatters: "Demuestra rigor real en seguridad de APIs (criptografía simétrica, prevención de *timing attacks* y principio de no confiar jamás en el cuerpo JSON del cliente).",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Qué es HMAC-SHA256 y en qué se diferencia de un hash simple o cifrado", Scope: "Teoría / Protocolo", Goal: "Explicar que HMAC garantiza integridad + autenticidad usando una clave secreta compartida entre JupyterHub y api_go."},
+				{Topic: "Timing attacks y comparación en tiempo constante (hmac.Equal)", Scope: "Teoría / Protocolo", Goal: "Explicar por qué comparar dos strings con `==` filtra información por tiempo de ejecución y cómo `hmac.Equal` lo bloquea."},
+				{Topic: "Principio 'never trust the client': IdentidadVerificada y CursoAutorizado", Scope: "Proyecto AVA", Goal: "Explicar cómo `metricsauth.go` sobrescribe `student_id` y `course_id` con los claims del token para anular cualquier intento de suplantación."},
+				{Topic: "Por qué Go 1.25 (Gin + sqlx) como lenguaje de backend (A3.2)", Scope: "Proyecto AVA", Goal: "Justificar Go frente a Python/Node.js: binario estático de baja RAM, tipado fuerte y concurrencia ligera con goroutines."},
+			},
 			ProtocolSteps: []string{
 				"1. Al hacer spawn del contenedor, **JupyterHub** llama al backend Go con el secreto maestro (`POST /internal/mint-metrics-token`) para acuñar un token firmado para ese usuario, curso y rol.",
 				"2. **Estructura del token (`metricstoken.go`):** `base64url(JSON claims) + \".\" + base64url(HMAC-SHA256(claims, clave_secreta))` (sin dependencias externas pesadas).",
@@ -472,6 +563,13 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 16 · Tutor IA Socrático, Barrera Anti-assert y Failover Gemini",
 			BridgeText:   "Ya tenemos medición precisa por microcompetencia para que el docente detecte quién está atascado. Ahora veamos cómo el sistema ayuda **en vivo** al estudiante sin regalarle la respuesta: el **Tutor IA Socrático**.",
 			WhyItMatters: "Esta es la joya técnica y psicométrica del sistema. Conocer las cifras exactas (`MinimoEvidencia = 3`, `0.80`, `0.40`, `CostoN3 = 2.0`, `AbandonosN3 = 3`, filtro `NotImplementedError`) te da dominio total ante el jurado.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Normalización relacional vs. denormalización: por qué resolver competencia por JOIN", Scope: "Teoría / Protocolo", Goal: "Explicar las 3 razones prácticas (corrección retroactiva de 686 intentos, entregas inmutables y diseño curricular separado del hecho del estudiante)."},
+				{Topic: "CONSTRAINT TRIGGER DEFERRABLE y columnas JSONB en PostgreSQL 16", Scope: "Teoría / Protocolo", Goal: "Explicar cómo el trigger fuerza máximo 2 competencias por ejercicio al cerrar transacción y cómo `corte_competencia` congela fotos en JSONB."},
+				{Topic: "Bug real del 89 % con NotImplementedError y cómo se corrigió el criterio de plantilla", Scope: "Proyecto AVA", Goal: "Explicar el arrastre del buffer `localStorage` y la regla final: es stub solo si no aprobó y el 100 % de sus errores son `NotImplementedError`."},
+				{Topic: "Fórmula exacta de NivelCompetencia (N1 / N2 / N3 / nil) y calibración empírica", Scope: "Proyecto AVA", Goal: "Memorizar los 5 umbrales (`MinimoEvidencia=3`, `CoberturaN3=0.80`, `CoberturaN2=0.40`, `CostoN3=2.0`, `AbandonosN3=3`) y el caso real de 13/13 con 68 fallos."},
+				{Topic: "Panel docente (/panel-docente) cruzando 4 fuentes en vivo", Scope: "Proyecto AVA", Goal: "Nombrar las 4 fuentes: PostgreSQL, `nbexchange`, disco (`submitted/autograded`) y `gradebook.db`."},
+			},
 			ProtocolSteps: []string{
 				"1. **Resolución por `JOIN` (no denormalizada):** la microcompetencia NO se guarda dentro de cada intento; se cruza al consultar contra `ejercicio_competencias`. Así, reetiquetar una semana reclasificó retroactivamente **686 intentos reales** al instante.",
 				"2. **Integridad en BD:** un `CONSTRAINT TRIGGER DEFERRABLE` impide asignar más de **2 competencias por ejercicio** (*«un ejercicio que mide todo no mide nada»*).",
@@ -502,6 +600,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 17 · Diseño Cuasi-Experimental y Estadística No Paramétrica",
 			BridgeText:   "Con todo el ecosistema técnico completo y en producción (LTI + Docker + nbexchange + motores + telemetría + N1/N2/N3 + Tutor IA), pasamos a la última etapa: **cómo evaluamos científicamente su impacto en la cohorte 2026-2**.",
 			WhyItMatters: "Combina pedagogía (no regalar código), seguridad (no filtrar pruebas ocultas ni datos personales Ley 1581) e ingeniería de sistemas distribuidos (concurrencia Go + failover 500 ms ante `503`).",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Prompt engineering socrático con máquina de estado oculta (5 pasos)", Scope: "Teoría / Protocolo", Goal: "Explicar cómo `prompt.go` conserva memoria pedagógica recortando el bloque de estado antes de enviarlo al navegador."},
+				{Topic: "Concurrencia en Go: goroutines, canales con buffer (semáforo) y failover ante 503/429", Scope: "Teoría / Protocolo", Goal: "Explicar cómo `chan *genai.Client` (cap 2) evita saturación y cómo la conmutación en 500 ms a `flash-lite` mantiene vivo el tutor en laboratorio."},
+				{Topic: "Barreras de seguridad del Tutor IA: anti-assert, cuota y minimización Ley 1581", Scope: "Proyecto AVA", Goal: "Detallar qué bloquea `tutor_ia.js`, dónde se persiste la cuota de 5 consultas (`estado.json`) y por qué nunca salen datos personales hacia Google Gemini."},
+				{Topic: "Honestidad técnica: qué quedó pendiente en PENDIENTE_TUTOR_IA.md", Scope: "Proyecto AVA", Goal: "Reconocer que falta persistir los turnos en tabla SQL `tutor_consultas` y mover la cuota al backend Go, destacando la adopción del 84.6 % (11/13) medida en la encuesta."},
+			},
 			ProtocolSteps: []string{
 				"1. **Barrera en el cliente (`tutor_ia.js`):** antes de enviar contexto del notebook, detecta y vacía cualquier celda que contenga `test_`, `INICIO PRUEBAS OCULTAS` o `assert ` para impedir fugas de casos de prueba.",
 				"2. **Cuota controlada (`tutor_bridge.py`):** límite de **5 preguntas por cuadernillo** (persistido en `work/.ava_tutor/estado.json`). Si Gemini falla, **no descuenta** el intento.",
@@ -535,6 +639,12 @@ func DefaultStudyPath() []StudyLesson {
 			LeadsTo:      "Lección 18 · Ganancia de Hake, 5 Amenazas a la Validez y Cierre",
 			BridgeText:   "Entendidas las pruebas de hipótesis no paramétricas, cerramos la ruta con la **Ganancia Normalizada de Hake ($g$)**, las **5 amenazas a la validez**, **Ley 1581/2012** y la **hoja de ruta de institucionalización**.",
 			WhyItMatters: "En sustentación los jurados metodológicos siempre revisan por qué no se usó una prueba *t* de Student y cómo se articulan los instrumentos Pre/Post con las trazas del AVA.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Diseño cuasi-experimental con grupo control concurrente (VI y 3 VD)", Scope: "Plan / Estadística", Goal: "Definir por qué es cuasi-experimental (grupos naturales sin aleatorización), nombrar la VI (ecosistema AVA completo) y las 3 VD (nota definitiva, microcompetencias, percepción)."},
+				{Topic: "Triangulación metodológica 50 % / 35 % / 15 % (Anexo B.5)", Scope: "Plan / Estadística", Goal: "Explicar qué aporta cada bloque (Pre/Post normalizado 0–3, trazas del entorno y evidencias complementarias) y cómo se valida el contenido con Jueces Expertos."},
+				{Topic: "Pruebas no paramétricas: U de Mann–Whitney, Wilcoxon y ANCOVA por rangos", Scope: "Teoría / Protocolo", Goal: "Saber cuándo usar cada una (entre grupos vs. pareada pre-post vs. control de línea base) y por qué no se usa prueba t con n=13 y n=8."},
+				{Topic: "Tamaños del efecto no paramétricos (r de Rosenthal y δ de Cliff)", Scope: "Teoría / Protocolo", Goal: "Explicar por qué con muestra pequeña el tamaño del efecto es tan importante como el valor p para juzgar magnitud práctica."},
+			},
 			ProtocolSteps: []string{
 				"1. **Diseño cuasi-experimental concurrente (`2026-2-41333-B01-Barranca`):** sin aleatorización individual; **13 estudiantes en grupo experimental (AVA)** y **8 en grupo control (tradicional)**, con equivalencia basal verificada en Pre-test (**47.7 % vs. 47.2 %**).",
 				"2. **Variables:** **VI** dicotómica (ecosistema AVA completo vs. tradicional) y **3 VD**: desempeño definitivo (`VD1`, 0.0–5.0), desarrollo de microcompetencias (`VD2`) y percepción estudiantil (`VD3`).",
@@ -562,9 +672,15 @@ func DefaultStudyPath() []StudyLesson {
 			Subtitle:     "Cierre metodológico, ética de datos y los 3 pasos concretos para institucionalizar el AVA",
 			EstMinutes:   6,
 			ComesFrom:    "Lección 17 · Pruebas no paramétricas y diseño cuasi-experimental",
-			LeadsTo:      "🎯 Listo para pasar al Checklist del Día 10 y Modo Simulacro de Jurado",
-			BridgeText:   "¡Completaste toda la cadena conceptual de punta a punta! Ahora estás listo para practicar el **Modo Simulacro Jurado** en la pestaña *Qué Cambió vs. Plan EISI* y las 7 preguntas de fuego del Día 10.",
+			LeadsTo:      "Listo para pasar al Checklist del Día 10 y Modo Simulacro de Jurado",
+			BridgeText:   "¡Completaste toda la cadena conceptual de punta a punta! Ahora estás listo para practicar el **Modo Simulacro Jurado** en la pestaña *Cambios vs. Plan EISI* y las 7 preguntas de fuego del Día 10.",
 			WhyItMatters: "Es el remate perfecto de una sustentación sobresaliente: honestidad científica sobre limitaciones, rigor legal (Ley 1581/2012) y visión clara de continuidad en la EISI-UIS.",
+			TopicsToStudy: []StudyTopic{
+				{Topic: "Fórmula e interpretación de la Ganancia Normalizada de Hake (g)", Scope: "Teoría / Protocolo", Goal: "Escribir de memoria `g = (post - pre) / (máx - pre)` y explicar por qué controla el efecto techo y las diferencias iniciales."},
+				{Topic: "Las 5 amenazas a la validez interna y su mitigación (Anexo B.4)", Scope: "Plan / Estadística", Goal: "Nombrar y defender las 5: efecto novedad (ítem 13), sesgo docente (guía común), contaminación (LTI), maduración (grupo control) y diferencias basales (pre-test/Hake)."},
+				{Topic: "Marco legal colombiano: Ley Estatutaria 1581 de 2012 y Decreto 1377 de 2013", Scope: "Teoría / Protocolo", Goal: "Explicar consentimiento informado (21/21 = 100 %), minimización hacia Gemini, custodia local en PostgreSQL y seudonimización del dataset."},
+				{Topic: "Hoja de ruta de institucionalización en 3 pasos concretos", Scope: "Proyecto AVA", Goal: "Cerrar con claridad: (1) cuadernillos semanas 13–16, (2) tabla SQL `tutor_consultas`, y (3) 1 enlace LTI por semana con `replaceResult` al operar con 100 % del salón."},
+			},
 			ProtocolSteps: []string{
 				"1. **Ganancia Normalizada de Hake:** $g = (\\text{post} - \\text{pre}) / (\\text{máx} - \\text{pre})$. Mide qué proporción de la brecha posible de mejora cerró cada estudiante, absorbiendo diferencias iniciales.",
 				"2. **Lectura preliminar verificada en `2026-2`:** ambos grupos partieron idénticos (47.7 % vs 47.2 %) y lograron ganancias sólidas (AVA cerró en 73.7 %, $g \\approx 0.50$; Control en 78.9 %, $g \\approx 0.61$), coherente con Serevičienė et al. (2024) sobre pruebas cerradas vs. práctica integral.",
