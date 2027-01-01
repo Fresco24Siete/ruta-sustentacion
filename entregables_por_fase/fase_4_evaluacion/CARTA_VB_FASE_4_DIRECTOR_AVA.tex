@@ -1,0 +1,106 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[spanish,es-tabla,es-noquoting,es-noshorthands]{babel}
+\usepackage[top=1.6cm,bottom=1.5cm,left=2.0cm,right=2.0cm,headheight=13pt]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize EISI -- UIS \textbar{} Trabajo de Grado pg1435}
+\rhead{\footnotesize Constancia de Revisi\'on y V.$^\circ$B.$^\circ$ -- Fase 4 (OE4)}
+\cfoot{\footnotesize Universidad Industrial de Santander -- Escuela de Ingenier\'ia de Sistemas e Inform\'atica}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+% Membrete formal sobrio en blanco y negro (sin recuadros)
+\begin{center}
+  {\small\bfseries UNIVERSIDAD INDUSTRIAL DE SANTANDER}\\
+  {\footnotesize FACULTAD DE INGENIER\'IAS FISICOMEC\'ANICAS}\\
+  {\footnotesize ESCUELA DE INGENIER\'IA DE SISTEMAS E INFORM\'ATICA (EISI)}\\[0.5em]
+  {\large\bfseries CARTA DE REVISI\'ON Y VISTO BUENO (V.$^\circ$B.$^\circ$) -- FASE 4 (HITO F4)}\\
+  {\footnotesize\itshape Validaci\'on de cumplimiento t\'ecnico, metodol\'ogico y de cronograma -- Plan de Trabajo pg1435}
+\end{center}
+\vspace{-0.35em}
+\noindent\rule{\textwidth}{0.8pt}
+
+\vspace{0.15em}
+\noindent{\small\textbf{Bucaramanga / Barrancabermeja,} noviembre de 2026 \hfill \textbf{Referencia:} Cierre Hito F4 (OE4 -- Semanas 8 a 16)}
+
+\vspace{0.15em}
+{\small
+\textbf{Proyecto de Grado:} \emph{Dise\~no, implementaci\'on y evaluaci\'on de un Ambiente Virtual de Aprendizaje (AVA) en Moodle-UIS con notebooks interactivos, autocalificaci\'on e inteligencia artificial para el curso de Algoritmos y Programaci\'on del programa de Ingenier\'ia en Inteligencia Artificial} (Radicado pg1435).\\
+\textbf{Modalidad:} Pr\'actica en la Docencia \quad\textbar\quad \textbf{Asignatura:} 41333 -- Algoritmos y Programaci\'on (Sede Barrancabermeja).\\
+\textbf{Autores:} Diego Alejandro L\'opez Camacho (c\'od.\ 2200162) y Bryan Andrey Silva Vergel (c\'od.\ 2221102).\\
+\textbf{Director del Trabajo de Grado:} Jheyston Omar Serrano Luna, MSc (EISI -- UIS).\\
+\textbf{Curso Moodle-UIS del estudio emp\'irico:} \emph{ALGORITMOS Y PROGRAMACION: 2026-2-41333-B01-Barranca} (cohorte 2026-2: grupo experimental AVA y grupo control concurrente).
+}
+
+\vspace{0.1em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.1em}
+{\small
+Yo, \textbf{Jheyston Omar Serrano Luna, MSc}, en calidad de \textbf{Director del Trabajo de Grado} y docente acompa\~nante de la asignatura 41333 -- Algoritmos y Programaci\'on, hago constar mediante la presente que he \textbf{revisado de manera completa y satisfactoria los entregables correspondientes a la Fase 4 (OE4: Evaluaci\'on del AVA)} del proyecto radicado bajo el c\'odigo pg1435, verificando el cumplimiento cabal de las actividades A4.1 a A4.5 establecidas en la Tabla~2 de la metodolog\'ia oficial:
+}
+
+\vspace{0.08em}
+{\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{L{0.85cm} L{4.05cm} Y C{1.55cm}}
+\toprule
+\textbf{Act.} & \textbf{Entregable revisado (Fase 4)} & \textbf{Verificaci\'on de alcance y evidencias} & \textbf{Estado} \\
+\midrule
+\textbf{A4.1} & Despliegue con la cohorte 2026-2 y Gu\'ia de Operaci\'on Com\'un Docente & Operaci\'on en producci\'on sobre \emph{2026-2-41333-B01-Barranca} con grupo experimental (AVA) y grupo control tradicional, bajo lineamientos comunes homologados (Anexo B.4). & \textbf{Aprobado} \\
+\addlinespace[2pt]
+\textbf{A4.2} & Instrumentos Pre-Test, Post-Test, Percepci\'on, Consentimiento y Jueces Expertos & Aplicaci\'on de Evaluaci\'on Diagn\'ostica (19 ago), Post-Test y Cuestionario de Satisfacci\'on y Percepci\'on (23 nov) con 100\% de consentimiento informado (Ley 1581/2012) y soporte de validaci\'on por jueces expertos. & \textbf{Aprobado} \\
+\addlinespace[2pt]
+\textbf{A4.3} & Recolecci\'on continua de trazas y dataset anonimizado & Captura en producci\'on de lanzamientos LTI, intentos, tipos de error, abandonos, micro-valoraciones semanales y consolidaci\'on del conjunto de datos anonimizado para an\'alisis. & \textbf{Aprobado} \\
+\addlinespace[2pt]
+\textbf{A4.4} & An\'alisis estad\'istico no param\'etrico y triangulaci\'on por microcompetencia & Evaluaci\'on comparativa entre grupos (pruebas no param\'etricas, ganancia normalizada de Hake, percepci\'on estudiantil y triangulaci\'on sobre mCC87, mCP17 y mCC103). & \textbf{Aprobado} \\
+\addlinespace[2pt]
+\textbf{A4.5} & Informe final, conclusiones y recomendaciones de institucionalizaci\'on & Consolidaci\'on del informe final de evaluaci\'on, conclusiones metodol\'ogicas y lineamientos para la adopci\'on institucional del AVA en la EISI -- UIS. & \textbf{Aprobado} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.18em}
+{\small
+\textbf{Constancia de cumplimiento del cronograma y otorgamiento de Visto Bueno (V.$^\circ$B.$^\circ$)}\par
+Certifico que la revisi\'on de la \textbf{Fase 4 (OE4)} fue aprobada correctamente y que las actividades, instrumentos y productos correspondientes al \textbf{Hito F4} se cumplieron satisfactoriamente \textbf{dentro de la fecha plasmada en el cronograma oficial del Plan de Trabajo pg1435} (Semanas 8 a 16 del semestre acad\'emico 2026-2, con fecha de cierre el 20 de noviembre de 2026). En consecuencia, se otorga el \textbf{Visto Bueno (V.$^\circ$B.$^\circ$)} para el cierre formal de la Fase 4 y del proyecto de grado.
+}
+
+\vspace{0.15em}
+{\small\textbf{Observaciones del Director (opcional):} \hrulefill}\\[0.3em]
+{\small\hrulefill}
+
+\vspace{1.05cm}
+\noindent
+\begin{tabularx}{\textwidth}{Z C{1.0cm} Z}
+\cline{1-1}\cline{3-3}
+\addlinespace[5pt]
+{\small\textbf{Jheyston Omar Serrano Luna, MSc}} & & {\small\textbf{Autores del Trabajo de Grado (pg1435)}} \\
+{\footnotesize Director del Trabajo de Grado -- EISI, UIS} & & {\footnotesize Diego Alejandro L\'opez Camacho -- C\'od.\ 2200162} \\
+{\footnotesize Visto Bueno (V.$^\circ$B.$^\circ$) -- Hito F4} & & {\footnotesize Bryan Andrey Silva Vergel -- C\'od.\ 2221102} \\
+{\footnotesize Fecha de firma: \underline{\hspace{3.2cm}}} & & {\footnotesize Ingenier\'ia de Sistemas -- EISI, UIS}
+\end{tabularx}
+
+\end{document}

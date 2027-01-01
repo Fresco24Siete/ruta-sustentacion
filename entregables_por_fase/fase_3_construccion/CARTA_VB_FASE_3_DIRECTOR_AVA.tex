@@ -1,0 +1,106 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[spanish,es-tabla,es-noquoting,es-noshorthands]{babel}
+\usepackage[top=1.6cm,bottom=1.5cm,left=2.0cm,right=2.0cm,headheight=13pt]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize EISI -- UIS \textbar{} Trabajo de Grado pg1435}
+\rhead{\footnotesize Constancia de Revisi\'on y V.$^\circ$B.$^\circ$ -- Fase 3 (OE3)}
+\cfoot{\footnotesize Universidad Industrial de Santander -- Escuela de Ingenier\'ia de Sistemas e Inform\'atica}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+% Membrete formal sobrio en blanco y negro (sin recuadros)
+\begin{center}
+  {\small\bfseries UNIVERSIDAD INDUSTRIAL DE SANTANDER}\\
+  {\footnotesize FACULTAD DE INGENIER\'IAS FISICOMEC\'ANICAS}\\
+  {\footnotesize ESCUELA DE INGENIER\'IA DE SISTEMAS E INFORM\'ATICA (EISI)}\\[0.5em]
+  {\large\bfseries CARTA DE REVISI\'ON Y VISTO BUENO (V.$^\circ$B.$^\circ$) -- FASE 3 (HITO F3)}\\
+  {\footnotesize\itshape Validaci\'on de cumplimiento t\'ecnico, metodol\'ogico y de cronograma -- Plan de Trabajo pg1435}
+\end{center}
+\vspace{-0.35em}
+\noindent\rule{\textwidth}{0.8pt}
+
+\vspace{0.15em}
+\noindent{\small\textbf{Bucaramanga / Barrancabermeja,} octubre de 2026 \hfill \textbf{Referencia:} Cierre Hito F3 (OE3 -- Semanas 4 a 11)}
+
+\vspace{0.15em}
+{\small
+\textbf{Proyecto de Grado:} \emph{Dise\~no, implementaci\'on y evaluaci\'on de un Ambiente Virtual de Aprendizaje (AVA) en Moodle-UIS con notebooks interactivos, autocalificaci\'on e inteligencia artificial para el curso de Algoritmos y Programaci\'on del programa de Ingenier\'ia en Inteligencia Artificial} (Radicado pg1435).\\
+\textbf{Modalidad:} Pr\'actica en la Docencia \quad\textbar\quad \textbf{Asignatura:} 41333 -- Algoritmos y Programaci\'on (Sede Barrancabermeja).\\
+\textbf{Autores:} Diego Alejandro L\'opez Camacho (c\'od.\ 2200162) y Bryan Andrey Silva Vergel (c\'od.\ 2221102).\\
+\textbf{Director del Trabajo de Grado:} Jheyston Omar Serrano Luna, MSc (EISI -- UIS).\\
+\textbf{Cursos Moodle-UIS de referencia:} \emph{ALGORITMOS Y PROGRAMACION: 2026-1-41333-B01-Barranca} (pruebas y testeos en desarrollo) y \emph{ALGORITMOS Y PROGRAMACION: 2026-2-41333-B01-Barranca} (estudio con estudiantes).
+}
+
+\vspace{0.1em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.1em}
+{\small
+Yo, \textbf{Jheyston Omar Serrano Luna, MSc}, en calidad de \textbf{Director del Trabajo de Grado} y docente acompa\~nante de la asignatura 41333 -- Algoritmos y Programaci\'on, hago constar mediante la presente que he \textbf{revisado de manera completa y satisfactoria los entregables correspondientes a la Fase 3 (OE3: Construcci\'on del AVA)} del proyecto radicado bajo el c\'odigo pg1435, verificando el cumplimiento cabal de las actividades A3.1 a A3.5 establecidas en la Tabla~2 de la metodolog\'ia oficial:
+}
+
+\vspace{0.08em}
+{\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{L{0.85cm} L{4.05cm} Y C{1.55cm}}
+\toprule
+\textbf{Act.} & \textbf{Entregable revisado (Fase 3)} & \textbf{Verificaci\'on de alcance y evidencias} & \textbf{Estado} \\
+\midrule
+\textbf{A3.1} & Dise\~no arquitect\'onico (Modelo C4 y diagramas UML) & Documentaci\'on C4 (Contexto, Contenedores y Componentes), diagramas de secuencia, modelo relacional PostgreSQL 16 (migraciones v2--v7), m\'aquina de estados N1/N2/N3 y despliegue dual. & \textbf{Aprobado} \\
+\addlinespace[2pt]
+\textbf{A3.2} & Selecci\'on y justificaci\'on tecnol\'ogica multicriterio & Evaluaci\'on y justificaci\'on de los 5 ejes tecnol\'ogicos (JupyterHub/DockerSpawner/nbclassic, nbgrader + nbexchange + motores propios frente a CodeRunner, Go 1.25, PostgreSQL 16 y Google Gemini con failover). & \textbf{Aprobado} \\
+\addlinespace[2pt]
+\textbf{A3.3} & Repositorio funcional del AVA y Manual de Despliegue & Ecosistema integrado con Moodle-UIS v\'ia LTI 1.1, autocalificaci\'on con subida autom\'atica a paneles, Tutor IA socr\'atico, motor diagn\'ostico N1/N2/N3 y manual unificado de operaci\'on (modo dominio y modo t\'unel). & \textbf{Aprobado} \\
+\addlinespace[2pt]
+\textbf{A3.4} & Cat\'alogo curricular y contenidos did\'acticos & 12 cuadernillos semanales compilados y verificados (\emph{semana\_01} a \emph{semana\_12}, 44 ejercicios calificables vivos, 370 puntos, 132 pistas, motores \emph{ava\_motor} y \emph{pseudo\_uis}) articulados a mCC87, mCP17 y mCC103. & \textbf{Aprobado} \\
+\addlinespace[2pt]
+\textbf{A3.5} & Pruebas de integraci\'on y aceptaci\'on extremo a extremo & Ensayo real en \emph{2026-1-41333-B01-Barranca} y suites automatizadas aprobadas (79/79 telemetr\'ia, 71/71 backend, 15/15 JS, 13/13 Fase 7 y verificaci\'on de cuadernillos en kernel limpio). & \textbf{Aprobado} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.18em}
+{\small
+\textbf{Constancia de cumplimiento del cronograma y otorgamiento de Visto Bueno (V.$^\circ$B.$^\circ$)}\par
+Certifico que la revisi\'on de la \textbf{Fase 3 (OE3)} fue aprobada correctamente y que el AVA funcional, su documentaci\'on de arquitectura, el manual de despliegue, los contenidos did\'acticos y las evidencias de pruebas del \textbf{Hito F3} fueron entregados y validados \textbf{dentro de la fecha plasmada en el cronograma oficial del Plan de Trabajo pg1435} (Semanas 4 a 11 del semestre acad\'emico 2026-2, comprendidas entre el 24 de agosto y el 16 de octubre de 2026). En consecuencia, se otorga el \textbf{Visto Bueno (V.$^\circ$B.$^\circ$)} para el cierre formal de la Fase 3.
+}
+
+\vspace{0.15em}
+{\small\textbf{Observaciones del Director (opcional):} \hrulefill}\\[0.3em]
+{\small\hrulefill}
+
+\vspace{1.05cm}
+\noindent
+\begin{tabularx}{\textwidth}{Z C{1.0cm} Z}
+\cline{1-1}\cline{3-3}
+\addlinespace[5pt]
+{\small\textbf{Jheyston Omar Serrano Luna, MSc}} & & {\small\textbf{Autores del Trabajo de Grado (pg1435)}} \\
+{\footnotesize Director del Trabajo de Grado -- EISI, UIS} & & {\footnotesize Diego Alejandro L\'opez Camacho -- C\'od.\ 2200162} \\
+{\footnotesize Visto Bueno (V.$^\circ$B.$^\circ$) -- Hito F3} & & {\footnotesize Bryan Andrey Silva Vergel -- C\'od.\ 2221102} \\
+{\footnotesize Fecha de firma: \underline{\hspace{3.2cm}}} & & {\footnotesize Ingenier\'ia de Sistemas -- EISI, UIS}
+\end{tabularx}
+
+\end{document}

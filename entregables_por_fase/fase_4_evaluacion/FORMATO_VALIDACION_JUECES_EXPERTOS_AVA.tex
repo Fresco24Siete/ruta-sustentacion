@@ -1,0 +1,157 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[spanish,es-tabla,es-noquoting,es-noshorthands]{babel}
+\usepackage[top=1.8cm,bottom=1.7cm,left=2.0cm,right=2.0cm,headheight=13pt]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}[\vspace{-0.35em}\rule{\textwidth}{0.4pt}]
+\titlespacing{\section}{0pt}{8pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize EISI -- UIS \textbar{} Trabajo de Grado pg1435 (Curso 41333)}
+\rhead{\footnotesize Formato de Validaci\'on por Jueces Expertos (A4.2 / Anexo B.5)}
+\cfoot{\footnotesize P\'agina \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\newcommand{\casilla}{\ensuremath{\square}}
+
+\begin{document}
+
+% Membrete formal sobrio en blanco y negro (sin recuadros ni colores)
+\begin{center}
+  {\small\bfseries UNIVERSIDAD INDUSTRIAL DE SANTANDER}\\
+  {\footnotesize FACULTAD DE INGENIER\'IAS FISICOMEC\'ANICAS -- ESCUELA DE INGENIER\'IA DE SISTEMAS E INFORM\'ATICA (EISI)}\\[0.5em]
+  {\large\bfseries FORMATO DE VALIDACI\'ON DE INSTRUMENTOS POR JUICIO DE EXPERTOS}\\
+  {\footnotesize\itshape Soporte de validez de contenido (Actividad A4.2 / Anexo B.5) -- Plan de Trabajo pg1435}
+\end{center}
+\vspace{-0.35em}
+\noindent\rule{\textwidth}{0.8pt}
+
+{\footnotesize
+\textbf{Proyecto de Grado (Pr\'actica en la Docencia):} \emph{Dise\~no, implementaci\'on y evaluaci\'on de un Ambiente Virtual de Aprendizaje (AVA) en Moodle-UIS con notebooks interactivos, autocalificaci\'on e inteligencia artificial para el curso de Algoritmos y Programaci\'on (41333) -- Ingenier\'ia en Inteligencia Artificial, EISI-UIS.}\\
+\textbf{Autores:} Diego Alejandro L\'opez Camacho (2200162) y Bryan Andrey Silva Vergel (2221102) \quad\textbar\quad \textbf{Director:} Jheyston Omar Serrano Luna, MSc \quad\textbar\quad \textbf{Cohorte:} 2026-2 (Sede Barrancabermeja).
+}
+
+\section{Datos del Juez Experto}
+
+\renewcommand{\arraystretch}{1.45}
+{\small
+\begin{tabularx}{\textwidth}{|L{3.7cm}|Y|L{3.1cm}|L{3.5cm}|}
+\hline
+\textbf{Nombre completo:} & & \textbf{Fecha:} & \\ \hline
+\textbf{Formaci\'on / T\'itulo:} & & \textbf{A\~nos de experiencia:} & \\ \hline
+\textbf{Escuela / Instituci\'on:} & & \textbf{Correo institucional:} & \\ \hline
+\textbf{\'Area de especialidad:} & \multicolumn{3}{l|}{} \\ \hline
+\end{tabularx}
+}
+
+\section{Contexto y Microcompetencias Objeto de Evaluaci\'on}
+
+El presente formato respalda la validez de contenido (\textbf{Actividad A4.2} y \textbf{Anexo B.5} del plan oficial pg1435) de los tres instrumentos aplicados en el estudio cuasi-experimental con grupo control concurrente de la asignatura 41333 -- Algoritmos y Programaci\'on (\emph{2026-2-41333-B01-Barranca}). El alcance evaluativo de los cuadernillos interactivos y las pruebas objetivas se delimit\'o a las \textbf{tres microcompetencias del PEP} evaluables mediante resoluci\'on algor\'itmica y programaci\'on en Python:
+
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{tabularx}{\textwidth}{L{1.6cm} L{4.5cm} Y}
+\toprule
+\textbf{C\'odigo} & \textbf{Componente del PEP} & \textbf{Descripci\'on oficial (Anexo B.6 -- Plan pg1435)} \\
+\midrule
+\textbf{mCC87} & Cognitiva -- modelado del problema & Identificar variables y aspectos importantes para desarrollar algoritmos que permitan la soluci\'on de problemas. \\
+\textbf{mCP17} & Procedimental -- fundamentos matem\'aticos & Aplicar conocimientos matem\'aticos para la soluci\'on de problemas usando programaci\'on. \\
+\textbf{mCC103} & Cognitiva -- abstracci\'on y descomposici\'on & Reconocer problemas susceptibles de ser tratados algor\'itmicamente. \\
+\bottomrule
+\end{tabularx}
+}
+
+{\footnotesize\textit{Nota de alcance:} La microcompetencia mCP88 (``Investigar y seleccionar fuentes confiables de informaci\'on'') fue excluida de la evaluaci\'on automatizada en notebooks por no ser verificable mediante pruebas de ejecuci\'on de c\'odigo, y figura \'unicamente como \'item referencial de autopercepci\'on (pregunta 11) en el Cuestionario de Satisfacci\'on y Percepci\'on.}
+
+\section{Criterios y Escala de Valoraci\'on}
+
+Para cada instrumento adjunto, por favor califique cada criterio marcando un valor de \textbf{1 a 4}:
+\begin{center}
+{\footnotesize
+\textbf{1 = No cumple} \quad\textbar\quad
+\textbf{2 = Cumple parcialmente} \quad\textbar\quad
+\textbf{3 = Cumple satisfactoriamente} \quad\textbar\quad
+\textbf{4 = Cumple plenamente}
+}
+\end{center}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=2pt]
+  \item \textbf{Pertinencia:} los \'items eval\'uan directamente las microcompetencias (mCC87, mCP17, mCC103) o dimensiones de percepci\'on definidas para el curso 41333.
+  \item \textbf{Claridad:} la redacci\'on, instrucciones, fragmentos de c\'odigo y opciones de respuesta son comprensibles y no inducen ambig\"uedad para estudiantes de 2.$^\circ$ semestre.
+  \item \textbf{Coherencia t\'ecnica:} la l\'ogica algor\'itmica, la sintaxis Python/UML y las claves de respuesta (incluyendo la opci\'on anti-adivinaci\'on \emph{``No s\'e / no respondo''}) son t\'ecnicamente correctas.
+  \item \textbf{Suficiencia:} la cantidad, progresi\'on de dificultad y cobertura tem\'atica de los \'items bastan para medir el logro propuesto dentro del tiempo de aplicaci\'on (35--40 min).
+\end{itemize}
+
+\section{Matriz de Evaluaci\'on por Instrumento}
+
+\renewcommand{\arraystretch}{1.3}
+{\footnotesize
+\begin{tabularx}{\textwidth}{|L{4.0cm}|C{1.65cm}|C{1.35cm}|C{1.65cm}|C{1.55cm}|Y|}
+\hline
+\textbf{Instrumento evaluado} & \textbf{Pertinencia (1--4)} & \textbf{Claridad (1--4)} & \textbf{Coherencia (1--4)} & \textbf{Suficiencia (1--4)} & \textbf{Observaciones puntuales} \\ \hline
+\textbf{1. Pre-Test (Evaluaci\'on Diagn\'ostica)}\newline
+36 \'items objetivos (36 pts), opci\'on \emph{``No s\'e''}, l\'ogica, trazas, diagramas y base matem\'atica. & & & & & \\[1.4em] \hline
+\textbf{2. Post-Test (Evaluaci\'on de Cierre)}\newline
+25 \'items objetivos (32 pts: bloque puente P1--P5 y contenidos sem.\ 1--12 en Python, datos, POO y UML). & & & & & \\[1.4em] \hline
+\textbf{3. Cuestionario de Satisfacci\'on y Percepci\'on}\newline
+Escala Likert 1--5 (14 \'items comunes), autopercepci\'on de microcompetencias, \'item 13 de efecto novedad, secci\'on AVA/Tutor IA y 3 preguntas abiertas. & & & & & \\[1.4em] \hline
+\textbf{4. Regla de mapeo y normalizaci\'on (Anexo B.5)}\newline
+Mapeo \'item $\leftrightarrow$ microcompetencia (mCC87, mCP17, mCC103) y normalizaci\'on a $[0,1]$ (Hake $g$) y $[0,3]$. & & & & & \\[1.4em] \hline
+\end{tabularx}
+}
+
+\section{Observaciones Generales y Recomendaciones del Juez}
+
+{\footnotesize\textit{(Espacio para comentarios sobre \'items espec\'ificos, redacci\'on, nivel de dificultad o sugerencias de mejora para futuras cohortes):}}\\[0.7em]
+\noindent\rule{\textwidth}{0.4pt}\\[1.1em]
+\noindent\rule{\textwidth}{0.4pt}\\[1.1em]
+\noindent\rule{\textwidth}{0.4pt}\\[1.1em]
+\noindent\rule{\textwidth}{0.4pt}
+
+\section{Concepto Final de Validez de Contenido y Firma}
+
+Con base en la revisi\'on de los instrumentos adjuntos del proyecto pg1435, el concepto global de validez de contenido es:
+
+\vspace{0.35em}
+\begin{center}
+{\small
+\textbf{\casilla\ Aprobado sin modificaciones} \qquad
+\textbf{\casilla\ Aprobado con observaciones menores} \qquad
+\textbf{\casilla\ Requiere revisi\'on mayor}
+}
+\end{center}
+
+\vspace{1.35cm}
+\noindent
+\begin{tabularx}{\textwidth}{Z C{1.0cm} Z}
+\cline{1-1}\cline{3-3}
+\addlinespace[5pt]
+{\small\textbf{Firma del Juez Experto}} & & {\small\textbf{Recibido -- Director del Proyecto}} \\
+{\footnotesize Nombre y documento / c\'odigo docente} & & {\footnotesize Jheyston Omar Serrano Luna, MSc (EISI -- UIS)}
+\end{tabularx}
+
+\end{document}

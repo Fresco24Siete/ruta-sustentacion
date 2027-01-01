@@ -1,0 +1,104 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[spanish,es-tabla,es-noquoting,es-noshorthands]{babel}
+\usepackage[top=1.65cm,bottom=1.55cm,left=2.0cm,right=2.0cm,headheight=13pt]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize EISI -- UIS \textbar{} Trabajo de Grado pg1435}
+\rhead{\footnotesize Constancia de Revisi\'on y V.$^\circ$B.$^\circ$ -- Fase 2 (OE2)}
+\cfoot{\footnotesize Universidad Industrial de Santander -- Escuela de Ingenier\'ia de Sistemas e Inform\'atica}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\begin{document}
+
+% Membrete formal sobrio en blanco y negro (sin recuadros)
+\begin{center}
+  {\small\bfseries UNIVERSIDAD INDUSTRIAL DE SANTANDER}\\
+  {\footnotesize FACULTAD DE INGENIER\'IAS FISICOMEC\'ANICAS}\\
+  {\footnotesize ESCUELA DE INGENIER\'IA DE SISTEMAS E INFORM\'ATICA (EISI)}\\[0.55em]
+  {\large\bfseries CARTA DE REVISI\'ON Y VISTO BUENO (V.$^\circ$B.$^\circ$) -- FASE 2 (HITO F2)}\\
+  {\footnotesize\itshape Validaci\'on de cumplimiento t\'ecnico, metodol\'ogico y de cronograma -- Plan de Trabajo pg1435}
+\end{center}
+\vspace{-0.35em}
+\noindent\rule{\textwidth}{0.8pt}
+
+\vspace{0.15em}
+\noindent{\small\textbf{Bucaramanga / Barrancabermeja,} septiembre de 2026 \hfill \textbf{Referencia:} Cierre Hito F2 (OE2 -- Semanas 3 a 6)}
+
+\vspace{0.15em}
+{\small
+\textbf{Proyecto de Grado:} \emph{Dise\~no, implementaci\'on y evaluaci\'on de un Ambiente Virtual de Aprendizaje (AVA) en Moodle-UIS con notebooks interactivos, autocalificaci\'on e inteligencia artificial para el curso de Algoritmos y Programaci\'on del programa de Ingenier\'ia en Inteligencia Artificial} (Radicado pg1435).\\
+\textbf{Modalidad:} Pr\'actica en la Docencia \quad\textbar\quad \textbf{Asignatura:} 41333 -- Algoritmos y Programaci\'on (Sede Barrancabermeja).\\
+\textbf{Autores:} Diego Alejandro L\'opez Camacho (c\'od.\ 2200162) y Bryan Andrey Silva Vergel (c\'od.\ 2221102).\\
+\textbf{Director del Trabajo de Grado:} Jheyston Omar Serrano Luna, MSc (EISI -- UIS).\\
+\textbf{Cursos Moodle-UIS de referencia:} \emph{ALGORITMOS Y PROGRAMACION: 2026-1-41333-B01-Barranca} (pruebas y testeos en desarrollo) y \emph{ALGORITMOS Y PROGRAMACION: 2026-2-41333-B01-Barranca} (estudio con estudiantes).
+}
+
+\vspace{0.1em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.1em}
+{\small
+Yo, \textbf{Jheyston Omar Serrano Luna, MSc}, en calidad de \textbf{Director del Trabajo de Grado} y docente acompa\~nante de la asignatura 41333 -- Algoritmos y Programaci\'on, hago constar mediante la presente que he \textbf{revisado de manera completa y satisfactoria los entregables correspondientes a la Fase 2 (OE2: Requerimientos del AVA)} del proyecto radicado bajo el c\'odigo pg1435, verificando el cumplimiento cabal de las actividades A2.1, A2.2, A2.3 y A2.4 establecidas en la Tabla~2 de la metodolog\'ia oficial:
+}
+
+\vspace{0.1em}
+{\footnotesize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{L{0.85cm} L{4.1cm} Y C{1.55cm}}
+\toprule
+\textbf{Act.} & \textbf{Entregable revisado (Fase 2)} & \textbf{Verificaci\'on de alcance y evidencias} & \textbf{Estado} \\
+\midrule
+\textbf{A2.1} & Elicitaci\'on de requerimientos funcionales (SRS -- RF-01 a RF-14) & Cat\'alogo formal de requerimientos funcionales cubriendo SSO LTI 1.1, ciclo de cuadernillos, motores \emph{pseudo\_uis} y \emph{ava\_motor}, autocalificaci\'on, telemetr\'ia, Tutor IA socr\'atico y paneles de estudiante y docente. & \textbf{Aprobado} \\
+\addlinespace[2.5pt]
+\textbf{A2.2} & Requerimientos no funcionales y Ley 1581 de 2012 (RNF-01 a RNF-10) & Especificaci\'on de usabilidad, rendimiento, aislamiento Docker, seguridad HMAC-SHA256/XSRF, alta disponibilidad LLM y cumplimiento normativo de protecci\'on de datos personales (Ley 1581/2012 y Decreto 1377/2013). & \textbf{Aprobado} \\
+\addlinespace[2.5pt]
+\textbf{A2.3} & Requerimientos complementarios e Historias de Usuario (RC-01 a RC-07, HU-01 a HU-18) & Reglas pedag\'ogicas ABP ($\sim$35 min), gamificaci\'on formativa desacoplada de la nota, rigor psicom\'etrico en 3 microcompetencias, gobernanza y backlog \'agil Scrum (6 \'epicas y 18 historias de usuario en formato Gherkin). & \textbf{Aprobado} \\
+\addlinespace[2.5pt]
+\textbf{A2.4} & Criterios de aceptaci\'on y Matriz de Trazabilidad & Matriz bidireccional que vincula brechas (B1--B6), requerimientos (RF/RNF/RC), historias de usuario, microcompetencias en alcance (mCC87, mCP17, mCC103), m\'odulos de c\'odigo y criterios verificables de aceptaci\'on. & \textbf{Aprobado} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.2em}
+{\small
+\textbf{Constancia de cumplimiento del cronograma y otorgamiento de Visto Bueno (V.$^\circ$B.$^\circ$)}\par
+Certifico que la revisi\'on de la \textbf{Fase 2 (OE2)} fue aprobada correctamente y que el Documento SRS, las Historias de Usuario y la Matriz de Trazabilidad correspondientes al \textbf{Hito F2} fueron entregados y validados \textbf{dentro de la fecha plasmada en el cronograma oficial del Plan de Trabajo pg1435} (Semanas 3 a 6 del semestre acad\'emico 2026-2, comprendidas entre el 17 de agosto y el 11 de septiembre de 2026). En consecuencia, se otorga el \textbf{Visto Bueno (V.$^\circ$B.$^\circ$)} para el cierre formal de la Fase 2.
+}
+
+\vspace{0.2em}
+{\small\textbf{Observaciones del Director (opcional):} \hrulefill}\\[0.35em]
+{\small\hrulefill}
+
+\vspace{1.2cm}
+\noindent
+\begin{tabularx}{\textwidth}{Z C{1.0cm} Z}
+\cline{1-1}\cline{3-3}
+\addlinespace[5pt]
+{\small\textbf{Jheyston Omar Serrano Luna, MSc}} & & {\small\textbf{Autores del Trabajo de Grado (pg1435)}} \\
+{\footnotesize Director del Trabajo de Grado -- EISI, UIS} & & {\footnotesize Diego Alejandro L\'opez Camacho -- C\'od.\ 2200162} \\
+{\footnotesize Visto Bueno (V.$^\circ$B.$^\circ$) -- Hito F2} & & {\footnotesize Bryan Andrey Silva Vergel -- C\'od.\ 2221102} \\
+{\footnotesize Fecha de firma: \underline{\hspace{3.2cm}}} & & {\footnotesize Ingenier\'ia de Sistemas -- EISI, UIS}
+\end{tabularx}
+
+\end{document}
