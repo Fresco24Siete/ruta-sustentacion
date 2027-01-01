@@ -1,0 +1,103 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage[spanish,es-tabla,es-noquoting,es-noshorthands]{babel}
+\usepackage[top=1.65cm,bottom=1.55cm,left=1.85cm,right=1.85cm,headheight=13pt]{geometry}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+
+\definecolor{uisverde}{HTML}{1B5E20}
+\definecolor{uisverdeclaro}{HTML}{E8F5E9}
+\definecolor{azulinsumo}{HTML}{0D47A1}
+\definecolor{azulclaro}{HTML}{E3F2FD}
+\definecolor{grisborde}{HTML}{CFD8DC}
+\definecolor{gristexto}{HTML}{37474F}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{gristexto} EISI -- UIS \textbar{} Trabajo de Grado \texttt{pg1435} (Pr\'actica en la Docencia)}
+\rhead{\footnotesize\color{gristexto} Carta de Revisi\'on y V.$^\circ$B.$^\circ$ -- Fase 1 (\texttt{OE1})}
+\cfoot{\footnotesize\color{gristexto} Universidad Industrial de Santander -- Escuela de Ingenier\'ia de Sistemas e Inform\'atica}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\begin{document}
+
+% Encabezado institucional
+\begin{tcolorbox}[colback=uisverdeclaro!60!white, colframe=uisverde, boxrule=1pt, arc=2mm, left=4mm, right=4mm, top=2.4mm, bottom=2.4mm]
+  \begin{center}
+    {\footnotesize\bfseries\color{gristexto} UNIVERSIDAD INDUSTRIAL DE SANTANDER -- FACULTAD DE INGENIER\'IAS FISICOMEC\'ANICAS}\\
+    {\footnotesize\bfseries\color{gristexto} ESCUELA DE INGENIER\'IA DE SISTEMAS E INFORM\'ATICA (EISI)}\\[0.25em]
+    {\large\bfseries\color{uisverde} CARTA DE REVISI\'ON Y VISTO BUENO (V.$^\circ$B.$^\circ$) -- FASE 1 (\texttt{HITO F1})}\\[0.15em]
+    {\footnotesize\itshape Validaci\'on de cumplimiento t\'ecnico, metodol\'ogico y de cronograma -- Plan de Trabajo \texttt{pg1435}}
+  \end{center}
+\end{tcolorbox}
+
+\noindent{\small\textbf{Bucaramanga / Barrancabermeja,} agosto de 2026 \hfill \textbf{Referencia:} Cierre Hito F1 (\texttt{OE1} -- Semanas 1 a 4)}
+
+\begin{tcolorbox}[colback=gray!5, colframe=grisborde, boxrule=0.6pt, arc=1.5mm, left=3.2mm, right=3.2mm, top=1.8mm, bottom=1.8mm]
+\footnotesize
+\textbf{Proyecto de Grado:} \emph{Dise\~no, implementaci\'on y evaluaci\'on de un Ambiente Virtual de Aprendizaje (AVA) en Moodle-UIS con notebooks interactivos, autocalificaci\'on e inteligencia artificial para el curso de Algoritmos y Programaci\'on del programa de Ingenier\'ia en Inteligencia Artificial} (\textbf{Radicado:} \texttt{pg1435}).\\
+\textbf{Modalidad:} Pr\'actica en la Docencia \quad\textbar\quad \textbf{Asignatura:} \texttt{41333 -- Algoritmos y Programaci\'on} (Sede Barrancabermeja).\\
+\textbf{Estudiantes autores:} Diego Alejandro L\'opez Camacho (c\'od.\ \texttt{2200162}) y Bryan Andrey Silva Vergel (c\'od.\ \texttt{2221102}).\\
+\textbf{Director del Trabajo de Grado:} Jheyston Omar Serrano Luna, MSc (EISI -- UIS).\\
+\textbf{Cursos Moodle-UIS de referencia:} \texttt{ALGORITMOS Y PROGRAMACION: 2026-1-41333-B01-Barranca} (pruebas y testeos en desarrollo) y \texttt{ALGORITMOS Y PROGRAMACION: 2026-2-41333-B01-Barranca} (estudio con estudiantes).
+\end{tcolorbox}
+
+{\small
+Yo, \textbf{Jheyston Omar Serrano Luna, MSc}, en calidad de \textbf{Director del Trabajo de Grado} y docente acompa\~nante de la asignatura \texttt{41333 -- Algoritmos y Programaci\'on}, hago constar mediante la presente que he \textbf{revisado de manera completa y satisfactoria los entregables correspondientes a la Fase 1 (\texttt{OE1}: An\'alisis de Moodle-UIS)} del proyecto radicado bajo el c\'odigo \texttt{pg1435}, verificando el cumplimiento cabal de las actividades \texttt{A1.1}, \texttt{A1.2}, \texttt{A1.3} y \texttt{A1.4} previstas en la Tabla~2 de la metodolog\'ia oficial:
+}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|L{1.05cm}|L{4.25cm}|Y|C{1.55cm}|}
+\hline
+\rowcolor{uisverdeclaro!75!white}
+\textbf{Act.} & \textbf{Entregable revisado (Fase 1)} & \textbf{Verificaci\'on de alcance y evidencias} & \textbf{Estado} \\ \hline
+\textbf{\texttt{A1.1}} & Documento de caracterizaci\'on funcional de Moodle-UIS para el curso \texttt{41333} & Caracterizaci\'on de Moodle-UIS (\textbf{versi\'on 4.4}), m\'odulos nativos (\emph{Tarea, Cuestionario, H5P, Foro, Gradebook, Competencias, Insignias y Logs}) y articulaci\'on con la planeaci\'on oficial de 16 semanas del curso. & \textbf{\color{uisverde}Aprobado} \\ \hline
+\textbf{\texttt{A1.2}} & Inventario de puntos de extensi\'on, plugins y respaldo institucional & Respaldo del concepto t\'ecnico oficial de \textbf{Cededuis -- Vicerrector\'ia Acad\'emica UIS} (15 de mayo de 2026) y validaci\'on operativa de \textbf{LTI 1.1} por curso frente a restricciones administrativas de LTI 1.3/AGS y plugins centrales. & \textbf{\color{uisverde}Aprobado} \\ \hline
+\textbf{\texttt{A1.3}} & Matriz de capacidades de Moodle-UIS frente a microcompetencias & Cruce de capacidades nativas frente a las microcompetencias del PEP, formalizando el alcance autom\'atico sobre \textbf{3 microcompetencias evaluables mediante notebooks} (\texttt{mCC87}, \texttt{mCP17}, \texttt{mCC103}) y excluyendo \texttt{mCP88} por su naturaleza documental. & \textbf{\color{uisverde}Aprobado} \\ \hline
+\textbf{\texttt{A1.4}} & Lista codificada y priorizada de brechas (\texttt{B1}--\texttt{B6}) & Consolidaci\'on y priorizaci\'on de las 6 brechas estructurales (\texttt{B1} a \texttt{B6}) entre Moodle-UIS y los requerimientos pedag\'ogicos/t\'ecnicos del curso \texttt{41333}, con trazabilidad hacia la Fase 2. & \textbf{\color{uisverde}Aprobado} \\ \hline
+\end{tabularx}
+}
+
+\begin{tcolorbox}[colback=azulclaro!45!white, colframe=azulinsumo, boxrule=0.7pt, arc=1.5mm, left=3.2mm, right=3.2mm, top=2mm, bottom=2mm]
+\footnotesize
+\textbf{Constancia de cumplimiento del cronograma y otorgamiento de Visto Bueno (V.$^\circ$B.$^\circ$):}\\
+Certifico que la revisi\'on de la \textbf{Fase 1 (\texttt{OE1})} fue aprobada correctamente y que los productos y evidencias del \textbf{Hito F1} fueron entregados y validados \textbf{dentro de la fecha plasmada en el cronograma oficial del Plan de Trabajo \texttt{pg1435}} (Semanas 1 a 4 del semestre acad\'emico \texttt{2026-2}, comprendidas entre el 3 y el 28 de agosto de 2026). En consecuencia, se otorga el \textbf{Visto Bueno (V.$^\circ$B.$^\circ$)} para el cierre formal de la Fase 1 y la continuidad metodol\'ogica hacia las fases posteriores del proyecto.
+\end{tcolorbox}
+
+\vspace{0.15em}
+{\footnotesize\textbf{Observaciones del Director (opcional):} \hrulefill}\\[0.35em]
+{\footnotesize\hrulefill}
+
+\vspace{1.25cm}
+\noindent
+\begin{tabularx}{\textwidth}{Z C{0.9cm} Z}
+\cline{1-1}\cline{3-3}
+\addlinespace[4pt]
+{\small\textbf{Jheyston Omar Serrano Luna, MSc}} & & {\small\textbf{Autores del Trabajo de Grado (\texttt{pg1435})}} \\
+{\footnotesize Director del Trabajo de Grado -- EISI, UIS} & & {\footnotesize Diego Alejandro L\'opez Camacho -- C\'od.\ \texttt{2200162}} \\
+{\footnotesize Visto Bueno (V.$^\circ$B.$^\circ$) -- Hito F1} & & {\footnotesize Bryan Andrey Silva Vergel -- C\'od.\ \texttt{2221102}} \\
+{\footnotesize Fecha de firma: \underline{\hspace{3.2cm}}} & & {\footnotesize Ingenier\'ia de Sistemas -- EISI, UIS}
+\end{tabularx}
+
+\end{document}
