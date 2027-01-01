@@ -1,5 +1,22 @@
+const ICONS = {
+  check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+  arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+  arrowLeft: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`,
+  file: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+  book: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+  target: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+  layers: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+  terminal: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+  mic: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
+  link: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+  eye: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  edit: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+  x: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+};
+
 const state = {
   data: null,
+  activeTab: "studypath",
   selectedDay: "all",
   taskFilter: "all",
   taskSearch: "",
@@ -50,22 +67,18 @@ function renderInlineMD(raw) {
   s = escapeHTML(s);
   s = s.replace(/\[\[BR\]\]/g, "<br>");
 
-  // Display / inline math
   s = s.replace(/\$\$([^$]+)\$\$/g, (_, m) => `<span class="math-expr">${formatLaTeX(m)}</span>`);
   s = s.replace(/\$([^$]+)\$/g, (_, m) => `<span class="math-expr">${formatLaTeX(m)}</span>`);
 
-  // Markdown links [label](url)
   s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
     if (url.includes("EISI_2026-05-30_14-31-33_pg1435.pdf")) {
-      return `<a href="#pdf" class="file-chip js-open-eisi" title="Ver Plan Oficial EISI en el visor integrado">📕 ${label}</a>`;
+      return `<a href="#pdf" class="file-chip js-open-eisi" title="Ver Plan Oficial EISI en el visor integrado">${ICONS.file}<span>${label}</span></a>`;
     }
     const cleanPath = url.replace(/^file:\/\//, "");
-    return `<button type="button" class="file-chip js-copy-path" data-path="${cleanPath}" title="Clic para copiar ruta: ${cleanPath}">📄 ${label}</button>`;
+    return `<button type="button" class="file-chip js-copy-path" data-path="${cleanPath}" title="Clic para copiar ruta: ${cleanPath}">${ICONS.file}<span>${label}</span></button>`;
   });
 
-  // Inline code
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-  // Bold & italic
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
@@ -89,7 +102,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
 }
 
 async function apiFetch(url, opts = {}) {
@@ -107,7 +120,7 @@ async function apiFetch(url, opts = {}) {
     return await res.json();
   } catch (err) {
     dbPill.classList.add("status-err");
-    showToast(`Error: ${err.message}`);
+    showToast(`No se pudo guardar: ${err.message}`);
     throw err;
   }
 }
@@ -115,12 +128,12 @@ async function apiFetch(url, opts = {}) {
 async function loadState() {
   state.data = await apiFetch("/api/state");
   const lessons = state.data.study_path || [];
-  if (lessons.length > 0 && !lessons.some((l) => l.id === state.selectedLessonId)) {
-    const firstPending = lessons.find((l) => l.status !== "dominado") || lessons[0];
-    state.selectedLessonId = firstPending.id;
-  } else if (lessons.length > 0 && state.selectedLessonId === 1) {
-    const firstPending = lessons.find((l) => l.status !== "dominado");
-    if (firstPending) state.selectedLessonId = firstPending.id;
+  if (lessons.length > 0) {
+    const resumeTarget =
+      lessons.find((l) => l.status === "en_curso") ||
+      lessons.find((l) => l.status !== "dominado") ||
+      lessons[0];
+    state.selectedLessonId = resumeTarget.id;
   }
   renderAll();
 }
@@ -166,15 +179,15 @@ function renderKPIs() {
 
   document.getElementById("kpi-oral-num").textContent = `${st.oral_completed} / ${st.oral_total}`;
   document.getElementById("kpi-oral-bar").style.width = `${oralPct}%`;
-  document.getElementById("kpi-oral-pct").textContent = `${oralPct}% respondidas en voz alta`;
+  document.getElementById("kpi-oral-pct").textContent = `${oralPct}% respondidas`;
 
   document.getElementById("kpi-concepts-num").textContent = `${st.concepts_dominated} / ${st.concepts_total}`;
   document.getElementById("kpi-concepts-bar").style.width = `${conPct}%`;
-  document.getElementById("kpi-concepts-pct").textContent = `${st.concepts_review} marcados para repasar`;
+  document.getElementById("kpi-concepts-pct").textContent = `${st.concepts_review} en repaso`;
 
   document.getElementById("kpi-changes-num").textContent = `${st.changes_mastered} / ${st.changes_total}`;
   document.getElementById("kpi-changes-bar").style.width = `${chgPct}%`;
-  document.getElementById("kpi-changes-pct").textContent = `${chgPct}% listos para el jurado`;
+  document.getElementById("kpi-changes-pct").textContent = `${chgPct}% listos para defensa`;
 }
 
 function renderAlert() {
@@ -189,6 +202,209 @@ function renderAlert() {
   `;
 }
 
+function renderStudyPath() {
+  const lessons = state.data.study_path || [];
+  const railEl = document.getElementById("study-rail");
+  const readerEl = document.getElementById("study-reader");
+  if (!railEl || !readerEl) return;
+
+  const q = state.studySearch.trim().toLowerCase();
+  const visible = lessons.filter((l) => {
+    if (state.studyStage !== "all" && String(l.stage_num) !== String(state.studyStage)) return false;
+    if (q) {
+      const termsTxt = (l.terms || []).map((t) => `${t.term} ${t.definition}`).join(" ");
+      const stepsTxt = (l.protocol_steps || []).join(" ");
+      const hay = `${l.stage_title} ${l.title} ${l.subtitle} ${l.why_it_matters} ${stepsTxt} ${termsTxt} ${l.in_ava} ${l.jury_question} ${l.notes}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (visible.length > 0 && !visible.some((l) => l.id === state.selectedLessonId)) {
+    state.selectedLessonId = visible[0].id;
+  }
+
+  if (visible.length === 0) {
+    railEl.innerHTML = `<p class="muted" style="padding:0.5rem">Ninguna lección coincide con la búsqueda.</p>`;
+    readerEl.innerHTML = `<p class="muted">Limpia el filtro o prueba otro término (ej. <code>LTI</code>, <code>HMAC</code>, <code>AST</code>, <code>Hake</code>).</p>`;
+    return;
+  }
+
+  const stages = new Map();
+  for (const l of visible) {
+    if (!stages.has(l.stage_num)) {
+      stages.set(l.stage_num, { stageNum: l.stage_num, stageTitle: l.stage_title, items: [] });
+    }
+    stages.get(l.stage_num).items.push(l);
+  }
+
+  let railHTML = "";
+  for (const stg of stages.values()) {
+    const allInStage = lessons.filter((x) => x.stage_num === stg.stageNum);
+    const doneInStage = allInStage.filter((x) => x.status === "dominado").length;
+    railHTML += `
+      <div class="rail-stage">
+        <div class="rail-stage-head">
+          <span>${escapeHTML(stg.stageTitle)}</span>
+          <span class="rail-stage-count">${doneInStage}/${allInStage.length}</span>
+        </div>
+        <div class="rail-steps">
+          ${stg.items
+            .map((l) => {
+              const nodeContent = l.status === "dominado" ? ICONS.check : String(l.id).padStart(2, "0");
+              const isActive = l.id === state.selectedLessonId;
+              return `
+                <button type="button" class="rail-item status-${l.status} ${isActive ? "active" : ""}" data-lesson-id="${l.id}">
+                  <span class="rail-node">${nodeContent}</span>
+                  <span class="rail-text">
+                    <span class="rail-title">${renderInlineMD(l.title)}</span>
+                    <span class="rail-sub">${l.est_minutes} min · ${(l.terms || []).length} términos</span>
+                  </span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+  railEl.innerHTML = railHTML;
+
+  const cur = lessons.find((l) => l.id === state.selectedLessonId) || visible[0];
+  const prevLesson = lessons.find((l) => l.id === cur.id - 1);
+  const nextLesson = lessons.find((l) => l.id === cur.id + 1);
+  const answerShown = state.revealedLessonAnswers.has(cur.id);
+
+  const stepsHTML = (cur.protocol_steps || [])
+    .map((step) => `<li><div>${renderMultilineMD(step.replace(/^\d+\.\s+/, ""))}</div></li>`)
+    .join("");
+
+  const termsHTML = (cur.terms || [])
+    .map(
+      (t) => `
+      <div class="term-item">
+        <div class="term-name">${renderInlineMD(t.term)}</div>
+        <div class="term-def">${renderInlineMD(t.definition)}</div>
+      </div>
+    `
+    )
+    .join("");
+
+  const relatedBadges = [
+    ...(cur.related_concepts || []).map(
+      (cid) => `<button type="button" class="file-chip js-jump-concept" data-concept-id="${cid}">${ICONS.book}<span>Concepto #${cid}</span></button>`
+    ),
+    ...(cur.related_changes || []).map(
+      (chid) => `<button type="button" class="file-chip js-jump-change" data-change-id="${chid}">${ICONS.layers}<span>Cambio #${chid}</span></button>`
+    ),
+  ].join(" ");
+
+  readerEl.innerHTML = `
+    <article class="lesson-article">
+      <header class="lesson-header">
+        <div class="lesson-title-wrap">
+          <h2>${renderInlineMD(cur.title)}</h2>
+          <p class="lesson-subtitle">${renderInlineMD(cur.subtitle)}</p>
+          <div class="lesson-meta-line">
+            <span>${escapeHTML(cur.stage_title)}</span>
+            <span class="lesson-meta-sep" aria-hidden="true">/</span>
+            <span>Lección ${cur.id} de ${lessons.length}</span>
+            <span class="lesson-meta-sep" aria-hidden="true">/</span>
+            <span>Lectura estimada: ${cur.est_minutes} min</span>
+          </div>
+        </div>
+        <div class="segmented" role="group" aria-label="Estado de dominio">
+          <button type="button" class="seg-btn js-lesson-status ${cur.status === "pendiente" ? "active" : ""}" data-id="${cur.id}" data-status="pendiente">Pendiente</button>
+          <button type="button" class="seg-btn js-lesson-status ${cur.status === "en_curso" ? "active" : ""}" data-id="${cur.id}" data-status="en_curso">Estudiando</button>
+          <button type="button" class="seg-btn js-lesson-status ${cur.status === "dominado" ? "active" : ""}" data-id="${cur.id}" data-status="dominado">Dominado</button>
+        </div>
+      </header>
+
+      <div class="connection-strip">
+        <div class="conn-pill">
+          <span class="conn-label">${ICONS.arrowLeft} Viene de</span>
+          <span class="conn-val">${renderInlineMD(cur.comes_from)}</span>
+        </div>
+        <div class="conn-arrow" aria-hidden="true">${ICONS.arrowRight}</div>
+        <div class="conn-pill conn-next">
+          <span class="conn-label">Conecta con ${ICONS.arrowRight}</span>
+          <span class="conn-val">${renderInlineMD(cur.leads_to.replace(/^🎯\s*/, ""))}</span>
+        </div>
+      </div>
+
+      <section class="lesson-section">
+        <h3>${ICONS.target}<span>Por qué importa en la sustentación</span></h3>
+        <p class="why-note">${renderInlineMD(cur.why_it_matters)}</p>
+      </section>
+
+      <section class="lesson-section">
+        <h3>${ICONS.layers}<span>Secuencia técnica y protocolo paso a paso</span></h3>
+        <ol class="protocol-steps">${stepsHTML}</ol>
+      </section>
+
+      <section class="lesson-section">
+        <h3>${ICONS.book}<span>Protocolos y términos clave</span></h3>
+        <div class="terms-grid">${termsHTML}</div>
+      </section>
+
+      <section class="lesson-section">
+        <h3>${ICONS.terminal}<span>Implementación real en AVA</span></h3>
+        <div class="ava-anchor-body">${renderInlineMD(cur.in_ava)}</div>
+        ${relatedBadges ? `<div class="related-row"><span class="muted" style="font-size:0.78rem">Referencias cruzadas:</span> ${relatedBadges}</div>` : ""}
+      </section>
+
+      <section class="jury-panel">
+        <h3>${ICONS.mic}<span>Autocomprobación oral — Si el jurado pregunta</span></h3>
+        <p class="jury-q">«${renderInlineMD(cur.jury_question)}»</p>
+        ${
+          answerShown
+            ? `<div class="jury-a">
+                <div class="jury-a-label">Respuesta modelo (30–60 s)</div>
+                <p style="margin:0">${renderInlineMD(cur.jury_answer)}</p>
+              </div>`
+            : `<button type="button" class="btn btn-sm js-reveal-lesson-answer" data-id="${cur.id}">${ICONS.eye}<span>Revelar respuesta modelo</span></button>`
+        }
+      </section>
+
+      <section class="bridge-panel">
+        <div class="bridge-label">${ICONS.link}<span>Puente al tema siguiente</span></div>
+        <p style="margin:0">${renderInlineMD(cur.bridge_text)}</p>
+      </section>
+
+      <div class="notes-box">
+        <textarea rows="2" class="js-lesson-note-input" data-id="${cur.id}" placeholder="Escribe tus propias palabras, analogías o resumen de 30 segundos para esta lección...">${escapeHTML(cur.notes || "")}</textarea>
+        <div class="notes-actions">
+          <span>Apunte guardado en PostgreSQL local</span>
+          <button type="button" class="btn btn-sm btn-primary js-save-lesson-note" data-id="${cur.id}">Guardar apunte</button>
+        </div>
+      </div>
+
+      <footer class="lesson-nav-footer">
+        <div>
+          ${
+            prevLesson
+              ? `<button type="button" class="btn btn-ghost js-select-lesson" data-lesson-id="${prevLesson.id}">${ICONS.arrowLeft}<span>Lección ${prevLesson.id}</span></button>`
+              : `<span></span>`
+          }
+        </div>
+        <div class="lesson-nav-right">
+          ${
+            nextLesson
+              ? `<button type="button" class="btn btn-ghost js-select-lesson" data-lesson-id="${nextLesson.id}"><span>Siguiente (${nextLesson.id})</span>${ICONS.arrowRight}</button>
+                 <button type="button" class="btn btn-primary js-complete-and-next" data-id="${cur.id}" data-next="${nextLesson.id}">${ICONS.check}<span>Marcar dominada y seguir</span></button>`
+              : `<button type="button" class="btn btn-primary js-complete-and-next" data-id="${cur.id}" data-next="0">${ICONS.check}<span>Completar ruta secuencial</span></button>`
+          }
+        </div>
+      </footer>
+
+      <div class="kbd-hint" aria-label="Atajos de teclado">
+        <span><kbd>←</kbd> / <kbd>→</kbd> cambiar lección</span>
+        <span><kbd>R</kbd> revelar respuesta del jurado</span>
+      </div>
+    </article>
+  `;
+}
+
 function renderChecklist() {
   const tasks = state.data.tasks || [];
   const byDay = new Map();
@@ -200,7 +416,6 @@ function renderChecklist() {
   }
   const days = Array.from(byDay.values()).sort((a, b) => a.dayNum - b.dayNum);
 
-  // Day selector pills
   const pillsEl = document.getElementById("day-pills");
   let pillsHTML = `<button type="button" class="day-pill ${state.selectedDay === "all" ? "active" : ""}" data-day="all">Todos (${tasks.length})</button>`;
   for (const d of days) {
@@ -209,13 +424,12 @@ function renderChecklist() {
     const label = d.dayNum === 11 ? "Extra" : `Día ${d.dayNum}`;
     pillsHTML += `
       <button type="button" class="day-pill ${String(state.selectedDay) === String(d.dayNum) ? "active" : ""} ${allDone ? "done" : ""}" data-day="${d.dayNum}">
-        ${allDone ? "✓ " : ""}${label} (${doneCount}/${d.items.length})
+        ${label} (${doneCount}/${d.items.length})
       </button>
     `;
   }
   pillsEl.innerHTML = pillsHTML;
 
-  // Filter tasks
   const q = state.taskSearch.trim().toLowerCase();
   const container = document.getElementById("days-container");
   let html = "";
@@ -244,9 +458,9 @@ function renderChecklist() {
         <div class="day-header">
           <h2>${renderInlineMD(d.dayTitle)}</h2>
           <div class="day-meta">
-            <span class="day-count">${doneCount} / ${d.items.length} listas</span>
+            <span class="day-count">${doneCount} / ${d.items.length}</span>
             <button type="button" class="btn btn-sm js-toggle-day" data-day="${d.dayNum}" data-target="${!allDone}">
-              ${allDone ? "Desmarcar día" : "✓ Marcar día"}
+              ${allDone ? "Desmarcar día" : "Marcar día"}
             </button>
           </div>
         </div>
@@ -257,7 +471,7 @@ function renderChecklist() {
     `;
   }
 
-  container.innerHTML = html || `<div class="card"><p class="muted">No hay tareas que coincidan con el filtro actual.</p></div>`;
+  container.innerHTML = html || `<div class="surface-panel"><p class="muted">No hay tareas que coincidan con el filtro actual.</p></div>`;
 }
 
 function renderTaskRow(t) {
@@ -270,19 +484,19 @@ function renderTaskRow(t) {
         <div class="task-top">
           <div class="task-title">${renderInlineMD(t.title_md)}</div>
           <div class="task-badges">
-            ${t.is_oral ? `<span class="badge badge-oral">🎤 Oral / Jurado</span>` : ""}
-            ${hasNotes ? `<span class="badge badge-note">📝 Con apuntes</span>` : ""}
+            ${t.is_oral ? `<span class="badge badge-oral">${ICONS.mic}<span>Oral</span></span>` : ""}
+            ${hasNotes ? `<span class="badge badge-note">Con apuntes</span>` : ""}
             <button type="button" class="btn btn-sm btn-ghost js-toggle-note" data-id="${t.id}">
-              ${noteOpen ? "Cerrar apuntes" : "📝 Apuntes"}
+              ${ICONS.edit}<span>${noteOpen ? "Ocultar" : "Apuntes"}</span>
             </button>
-            ${t.is_custom ? `<button type="button" class="btn btn-sm btn-danger js-delete-task" data-id="${t.id}" title="Eliminar tarea personalizada">✕</button>` : ""}
+            ${t.is_custom ? `<button type="button" class="btn btn-sm btn-danger js-delete-task" data-id="${t.id}" aria-label="Eliminar tarea personalizada">${ICONS.x}</button>` : ""}
           </div>
         </div>
         ${t.details_md ? renderMultilineMD(t.details_md) : ""}
         <div class="notes-box ${noteOpen ? "" : "hidden"}" id="note-box-${t.id}">
-          <textarea rows="3" class="js-task-note-input" data-id="${t.id}" placeholder="Escribe aquí tu resumen, puntos clave o tu respuesta de 90 segundos para el jurado...">${escapeHTML(t.notes || "")}</textarea>
+          <textarea rows="3" class="js-task-note-input" data-id="${t.id}" placeholder="Escribe aquí tu resumen o tu respuesta de 90 segundos para el jurado...">${escapeHTML(t.notes || "")}</textarea>
           <div class="notes-actions">
-            <span>Se guarda en PostgreSQL local</span>
+            <span>Guardado en PostgreSQL local</span>
             <button type="button" class="btn btn-sm btn-primary js-save-task-note" data-id="${t.id}">Guardar apunte</button>
           </div>
         </div>
@@ -306,21 +520,22 @@ function renderConcepts() {
   });
 
   const el = document.getElementById("concepts-container");
-  el.innerHTML = filtered
-    .map((c) => {
-      const noteOpen = state.openConceptNotes.has(c.id) || Boolean(c.notes && c.notes.trim());
-      return `
+  el.innerHTML =
+    filtered
+      .map((c) => {
+        const noteOpen = state.openConceptNotes.has(c.id) || Boolean(c.notes && c.notes.trim());
+        return `
       <article class="concept-card status-${c.status}">
         <div>
-          <div class="concept-meta">
-            <span class="badge badge-purple">${escapeHTML(c.block_code)}</span>
-            <span class="muted" style="font-size:0.78rem">#${c.id}</span>
-          </div>
           <h3>${renderInlineMD(c.title_md)}</h3>
+          <div class="concept-meta">
+            <span class="badge badge-neutral">${escapeHTML(c.block_code)}</span>
+            <span>Concepto #${c.id}</span>
+          </div>
           <div class="concept-body">${renderMultilineMD(c.body_md)}</div>
         </div>
         <div>
-          <div class="notes-box ${noteOpen ? "" : "hidden"}" style="margin-bottom:0.6rem">
+          <div class="notes-box ${noteOpen ? "" : "hidden"}" style="margin-top:0; margin-bottom:0.65rem">
             <textarea rows="2" class="js-concept-note-input" data-id="${c.id}" placeholder="Tus palabras clave para explicar este concepto...">${escapeHTML(c.notes || "")}</textarea>
             <div class="notes-actions">
               <span>Apunte personal</span>
@@ -329,17 +544,17 @@ function renderConcepts() {
           </div>
           <div class="concept-footer">
             <div class="segmented">
-              <button type="button" class="seg-btn js-concept-status ${c.status === "pendiente" ? "active" : ""}" data-id="${c.id}" data-status="pendiente">⏳ Pendiente</button>
-              <button type="button" class="seg-btn js-concept-status ${c.status === "repasar" ? "active" : ""}" data-id="${c.id}" data-status="repasar">🔄 Repasar</button>
-              <button type="button" class="seg-btn js-concept-status ${c.status === "dominado" ? "active" : ""}" data-id="${c.id}" data-status="dominado">✅ Dominado</button>
+              <button type="button" class="seg-btn js-concept-status ${c.status === "pendiente" ? "active" : ""}" data-id="${c.id}" data-status="pendiente">Pendiente</button>
+              <button type="button" class="seg-btn js-concept-status ${c.status === "repasar" ? "active" : ""}" data-id="${c.id}" data-status="repasar">Repasar</button>
+              <button type="button" class="seg-btn js-concept-status ${c.status === "dominado" ? "active" : ""}" data-id="${c.id}" data-status="dominado">Dominado</button>
             </div>
-            <button type="button" class="btn btn-sm btn-ghost js-toggle-concept-note" data-id="${c.id}">📝</button>
+            <button type="button" class="btn btn-sm btn-ghost js-toggle-concept-note" data-id="${c.id}" aria-label="Apuntes del concepto">${ICONS.edit}</button>
           </div>
         </div>
       </article>
     `;
-    })
-    .join("") || `<div class="card"><p class="muted">Ningún concepto coincide con la búsqueda.</p></div>`;
+      })
+      .join("") || `<div class="surface-panel"><p class="muted">Ningún concepto coincide con la búsqueda.</p></div>`;
 }
 
 function renderChanges() {
@@ -352,20 +567,20 @@ function renderChanges() {
       return `
       <article class="change-card ${ch.mastered ? "mastered" : ""}">
         <div class="change-head">
-          <h3>#${ch.id}. ${renderInlineMD(ch.title_md)}</h3>
-          <label class="checkbox-inline" style="margin:0; cursor:pointer">
+          <h3>${ch.id}. ${renderInlineMD(ch.title_md)}</h3>
+          <label class="checkbox-inline" style="margin:0; padding:0">
             <input type="checkbox" class="task-check js-change-mastered" data-id="${ch.id}" ${ch.mastered ? "checked" : ""} />
-            <span style="font-size:0.84rem; font-weight:700">Sé defenderlo</span>
+            <span style="font-size:0.83rem; font-weight:600">Sé defenderlo</span>
           </label>
         </div>
 
         <div class="change-cols">
           <div class="change-box">
-            <div class="change-box-label">📋 En el Plan Oficial EISI (pg1435)</div>
+            <div class="change-box-label">En el Plan Oficial EISI (pg1435)</div>
             <div>${renderMultilineMD(ch.plan_md)}</div>
           </div>
           <div class="change-box">
-            <div class="change-box-label">⚙️ En el Proyecto Real (/home/bryan/AVA)</div>
+            <div class="change-box-label">En el Proyecto Real (AVA)</div>
             <div>${renderMultilineMD(ch.real_md)}</div>
           </div>
         </div>
@@ -373,11 +588,11 @@ function renderChanges() {
         ${
           masked
             ? `<div class="defense-masked">
-                <p style="margin:0 0 0.5rem; font-size:0.88rem">🎤 <strong>Intenta responderle al jurado en voz alta primero</strong> y luego compara tu argumento:</p>
-                <button type="button" class="btn btn-primary js-reveal-change" data-id="${ch.id}">👁️ Revelar argumento de defensa</button>
+                <p style="margin:0 0 0.55rem; font-size:0.88rem"><strong>Responde primero en voz alta</strong> y luego compara tu argumento:</p>
+                <button type="button" class="btn btn-primary btn-sm js-reveal-change" data-id="${ch.id}">${ICONS.eye}<span>Revelar argumento de defensa</span></button>
               </div>`
             : `<div class="defense-box">
-                <div class="change-box-label" style="color:var(--accent)">🛡️ Respuesta sugerida ante el jurado</div>
+                <div class="change-box-label" style="color:var(--accent)">Respuesta sugerida ante el jurado</div>
                 <div>${renderInlineMD(ch.defense_md)}</div>
               </div>`
         }
@@ -410,14 +625,12 @@ function renderCompliance() {
   document.getElementById("activities-tbody").innerHTML = acts
     .map((a) => {
       const stLower = a.state.toLowerCase();
-      const badgeCls = stLower.includes("parcial") || stLower.includes("pendiente")
-        ? "badge-warn"
-        : "badge-ok";
+      const badgeCls = stLower.includes("parcial") || stLower.includes("pendiente") ? "badge-warn" : "badge-ok";
       return `
       <tr>
         <td>${renderInlineMD(a.phase)}</td>
         <td>${renderInlineMD(a.activity)}</td>
-        <td style="white-space:nowrap">${renderInlineMD(a.weeks)}</td>
+        <td style="white-space:nowrap; font-variant-numeric:tabular-nums">${renderInlineMD(a.weeks)}</td>
         <td><span class="badge ${badgeCls}">${renderInlineMD(a.state)}</span></td>
         <td>${renderInlineMD(a.evidence)}</td>
       </tr>
@@ -438,203 +651,6 @@ function renderCompliance() {
     .join("");
 }
 
-function renderStudyPath() {
-  const lessons = state.data.study_path || [];
-  const railEl = document.getElementById("study-rail");
-  const readerEl = document.getElementById("study-reader");
-  if (!railEl || !readerEl) return;
-
-  const q = state.studySearch.trim().toLowerCase();
-  const visible = lessons.filter((l) => {
-    if (state.studyStage !== "all" && String(l.stage_num) !== String(state.studyStage)) return false;
-    if (q) {
-      const termsTxt = (l.terms || []).map((t) => `${t.term} ${t.definition}`).join(" ");
-      const stepsTxt = (l.protocol_steps || []).join(" ");
-      const hay = `${l.stage_title} ${l.title} ${l.subtitle} ${l.why_it_matters} ${stepsTxt} ${termsTxt} ${l.in_ava} ${l.jury_question} ${l.notes}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  if (visible.length > 0 && !visible.some((l) => l.id === state.selectedLessonId)) {
-    state.selectedLessonId = visible[0].id;
-  }
-
-  // Group visible lessons by stage
-  const stages = new Map();
-  for (const l of visible) {
-    if (!stages.has(l.stage_num)) {
-      stages.set(l.stage_num, { stageNum: l.stage_num, stageTitle: l.stage_title, items: [] });
-    }
-    stages.get(l.stage_num).items.push(l);
-  }
-
-  if (visible.length === 0) {
-    railEl.innerHTML = `<div class="card"><p class="muted">Ninguna lección coincide con la búsqueda.</p></div>`;
-    readerEl.innerHTML = `<div class="card"><p class="muted">Limpia el filtro o prueba otro término (ej. <code>LTI</code>, <code>HMAC</code>, <code>AST</code>, <code>Hake</code>).</p></div>`;
-    return;
-  }
-
-  let railHTML = "";
-  for (const stg of stages.values()) {
-    const allInStage = lessons.filter((x) => x.stage_num === stg.stageNum);
-    const doneInStage = allInStage.filter((x) => x.status === "dominado").length;
-    railHTML += `
-      <div class="rail-stage">
-        <div class="rail-stage-head">
-          <span>${escapeHTML(stg.stageTitle)}</span>
-          <span class="rail-stage-count">${doneInStage}/${allInStage.length}</span>
-        </div>
-        <div class="rail-steps">
-          ${stg.items
-            .map((l) => {
-              const icon = l.status === "dominado" ? "✓" : l.status === "en_curso" ? "◐" : String(l.id).padStart(2, "0");
-              const isActive = l.id === state.selectedLessonId;
-              return `
-                <button type="button" class="rail-item status-${l.status} ${isActive ? "active" : ""}" data-lesson-id="${l.id}">
-                  <span class="rail-node">${icon}</span>
-                  <span class="rail-text">
-                    <span class="rail-title">${renderInlineMD(l.title)}</span>
-                    <span class="rail-sub">${l.est_minutes} min · ${l.terms ? l.terms.length : 0} términos</span>
-                  </span>
-                </button>
-              `;
-            })
-            .join("")}
-        </div>
-      </div>
-    `;
-  }
-  railEl.innerHTML = railHTML;
-
-  const cur = lessons.find((l) => l.id === state.selectedLessonId) || visible[0];
-  const prevLesson = lessons.find((l) => l.id === cur.id - 1);
-  const nextLesson = lessons.find((l) => l.id === cur.id + 1);
-  const answerShown = state.revealedLessonAnswers.has(cur.id);
-
-  const stepsHTML = (cur.protocol_steps || [])
-    .map((step) => `<li>${renderMultilineMD(step.replace(/^\d+\.\s+/, ""))}</li>`)
-    .join("");
-
-  const termsHTML = (cur.terms || [])
-    .map(
-      (t) => `
-      <div class="term-card">
-        <div class="term-name">${renderInlineMD(t.term)}</div>
-        <div class="term-def">${renderInlineMD(t.definition)}</div>
-      </div>
-    `
-    )
-    .join("");
-
-  const relatedBadges = [
-    ...(cur.related_concepts || []).map(
-      (cid) => `<button type="button" class="file-chip js-jump-concept" data-concept-id="${cid}">🧠 Concepto #${cid}</button>`
-    ),
-    ...(cur.related_changes || []).map(
-      (chid) => `<button type="button" class="file-chip js-jump-change" data-change-id="${chid}">⚖️ Cambio #${chid}</button>`
-    ),
-  ].join(" ");
-
-  readerEl.innerHTML = `
-    <article class="card lesson-card status-${cur.status}">
-      <div class="lesson-header">
-        <div>
-          <div class="lesson-kicker">
-            <span class="badge badge-purple">${escapeHTML(cur.stage_title)}</span>
-            <span class="badge badge-note">Lección ${cur.id} de ${lessons.length}</span>
-            <span class="muted" style="font-size:0.8rem">⏱ ~${cur.est_minutes} min</span>
-          </div>
-          <h2>${renderInlineMD(cur.title)}</h2>
-          <p class="muted">${renderInlineMD(cur.subtitle)}</p>
-        </div>
-        <div class="segmented">
-          <button type="button" class="seg-btn js-lesson-status ${cur.status === "pendiente" ? "active" : ""}" data-id="${cur.id}" data-status="pendiente">⏳ Pendiente</button>
-          <button type="button" class="seg-btn js-lesson-status ${cur.status === "en_curso" ? "active" : ""}" data-id="${cur.id}" data-status="en_curso">📖 Estudiando</button>
-          <button type="button" class="seg-btn js-lesson-status ${cur.status === "dominado" ? "active" : ""}" data-id="${cur.id}" data-status="dominado">✅ Dominado</button>
-        </div>
-      </div>
-
-      <div class="connection-strip">
-        <div class="conn-pill">
-          <span class="conn-label">⬅ Viene de</span>
-          <span class="conn-val">${renderInlineMD(cur.comes_from)}</span>
-        </div>
-        <div class="conn-arrow">→</div>
-        <div class="conn-pill conn-next">
-          <span class="conn-label">➡ Conecta con</span>
-          <span class="conn-val">${renderInlineMD(cur.leads_to)}</span>
-        </div>
-      </div>
-
-      <div class="lesson-callout">
-        <div class="lesson-section-label">🎯 Por qué importa para tu sustentación</div>
-        <p style="margin:0">${renderInlineMD(cur.why_it_matters)}</p>
-      </div>
-
-      <div class="lesson-block">
-        <div class="lesson-section-label">⚙️ Cómo funciona paso a paso (secuencia lógica y protocolo)</div>
-        <ol class="protocol-steps">${stepsHTML}</ol>
-      </div>
-
-      <div class="lesson-block">
-        <div class="lesson-section-label">📚 Protocolos y términos clave que debes dominar aquí</div>
-        <div class="terms-grid">${termsHTML}</div>
-      </div>
-
-      <div class="lesson-block lesson-ava-anchor">
-        <div class="lesson-section-label">💻 Dónde vive en tu proyecto real</div>
-        <p style="margin:0 0 0.45rem">${renderInlineMD(cur.in_ava)}</p>
-        ${relatedBadges ? `<div class="related-row"><span class="muted" style="font-size:0.78rem">Conexiones directas:</span> ${relatedBadges}</div>` : ""}
-      </div>
-
-      <div class="lesson-jury-box">
-        <div class="lesson-section-label" style="color:var(--amber)">🎤 Autocomprobación — Si el jurado te pregunta...</div>
-        <p class="jury-q">«${renderInlineMD(cur.jury_question)}»</p>
-        ${
-          answerShown
-            ? `<div class="jury-a">
-                <div class="change-box-label" style="color:var(--accent)">🛡️ Respuesta modelo (30–60 s)</div>
-                <p style="margin:0">${renderInlineMD(cur.jury_answer)}</p>
-              </div>`
-            : `<button type="button" class="btn btn-sm js-reveal-lesson-answer" data-id="${cur.id}">👁️ Respóndela en voz alta y luego revela la respuesta modelo</button>`
-        }
-      </div>
-
-      <div class="lesson-bridge-box">
-        <div class="lesson-section-label" style="color:var(--blue)">🔗 Puente al siguiente tema</div>
-        <p style="margin:0">${renderInlineMD(cur.bridge_text)}</p>
-      </div>
-
-      <div class="notes-box">
-        <textarea rows="2" class="js-lesson-note-input" data-id="${cur.id}" placeholder="Escribe tus propias palabras, analogías o resumen de 30 segundos para esta lección...">${escapeHTML(cur.notes || "")}</textarea>
-        <div class="notes-actions">
-          <span>Apunte personal guardado en PostgreSQL</span>
-          <button type="button" class="btn btn-sm btn-primary js-save-lesson-note" data-id="${cur.id}">Guardar apunte</button>
-        </div>
-      </div>
-
-      <div class="lesson-nav-footer">
-        <div>
-          ${
-            prevLesson
-              ? `<button type="button" class="btn btn-ghost js-select-lesson" data-lesson-id="${prevLesson.id}">← #${prevLesson.id} Anterior</button>`
-              : `<span></span>`
-          }
-        </div>
-        <div class="lesson-nav-right">
-          ${
-            nextLesson
-              ? `<button type="button" class="btn btn-ghost js-select-lesson" data-lesson-id="${nextLesson.id}">Siguiente #${nextLesson.id} →</button>
-                 <button type="button" class="btn btn-primary js-complete-and-next" data-id="${cur.id}" data-next="${nextLesson.id}">✅ Marcar dominada y seguir →</button>`
-              : `<button type="button" class="btn btn-primary js-complete-and-next" data-id="${cur.id}" data-next="0">🏆 Marcar ruta completada</button>`
-          }
-        </div>
-      </div>
-    </article>
-  `;
-}
-
 function renderAll() {
   recomputeStatsLocal();
   renderKPIs();
@@ -647,77 +663,59 @@ function renderAll() {
 }
 
 function switchTab(tabName) {
+  state.activeTab = tabName;
   document.querySelectorAll(".tab-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.tab === tabName);
+    const active = b.dataset.tab === tabName;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", String(active));
   });
   document.querySelectorAll(".tab-panel").forEach((p) => {
     p.classList.toggle("active", p.id === `tab-${tabName}`);
   });
 }
 
-// Event Delegation & Wire-up
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("ava-ruta-theme", theme);
+  const lbl = document.getElementById("theme-label");
+  if (lbl) lbl.textContent = theme === "dark" ? "Claro" : "Oscuro";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  // Theme restore
-  const savedTheme = localStorage.getItem("ava-ruta-theme") || "dark";
-  document.documentElement.setAttribute("data-theme", savedTheme);
+  const savedTheme = localStorage.getItem("ava-ruta-theme") || "light";
+  applyTheme(savedTheme);
 
   document.getElementById("theme-toggle").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme");
-    const next = cur === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("ava-ruta-theme", next);
+    applyTheme(cur === "dark" ? "light" : "dark");
   });
 
-  // Tabs
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
 
-  // Task filter group
-  document.getElementById("task-filter-group").addEventListener("click", (e) => {
-    const btn = e.target.closest(".seg-btn");
-    if (!btn) return;
-    state.taskFilter = btn.dataset.filter;
-    document.querySelectorAll("#task-filter-group .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    renderChecklist();
-  });
+  // Keyboard shortcuts on Study Path (Left/Right lesson, R reveal jury answer)
+  document.addEventListener("keydown", (e) => {
+    if (state.activeTab !== "studypath") return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    const lessons = (state.data && state.data.study_path) || [];
+    if (!lessons.length) return;
 
-  document.getElementById("task-search").addEventListener("input", (e) => {
-    state.taskSearch = e.target.value;
-    renderChecklist();
-  });
-
-  // Day pills
-  document.getElementById("day-pills").addEventListener("click", (e) => {
-    const btn = e.target.closest(".day-pill");
-    if (!btn) return;
-    state.selectedDay = btn.dataset.day;
-    renderChecklist();
-  });
-
-  // New task form
-  const newForm = document.getElementById("new-task-form");
-  document.getElementById("open-new-task").addEventListener("click", () => {
-    newForm.classList.toggle("hidden");
-  });
-  document.getElementById("cancel-new-task").addEventListener("click", () => {
-    newForm.classList.add("hidden");
-  });
-  newForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const day_num = Number(document.getElementById("new-task-day").value);
-    const title_md = document.getElementById("new-task-title").value;
-    const details_md = document.getElementById("new-task-details").value;
-    const is_oral = document.getElementById("new-task-oral").checked;
-
-    await apiFetch("/api/tasks", {
-      method: "POST",
-      body: JSON.stringify({ day_num, title_md, details_md, is_oral }),
-    });
-    newForm.reset();
-    newForm.classList.add("hidden");
-    showToast("Tarea guardada en PostgreSQL ✓");
-    await loadState();
+    if (e.key === "ArrowRight") {
+      if (state.selectedLessonId < lessons.length) {
+        state.selectedLessonId += 1;
+        renderStudyPath();
+      }
+    } else if (e.key === "ArrowLeft") {
+      if (state.selectedLessonId > 1) {
+        state.selectedLessonId -= 1;
+        renderStudyPath();
+      }
+    } else if (e.key === "r" || e.key === "R") {
+      state.revealedLessonAnswers.add(state.selectedLessonId);
+      renderStudyPath();
+    }
   });
 
   // Study path filters & resume
@@ -742,7 +740,47 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("#study-stage-group .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.stage === "all"));
     state.selectedLessonId = target.id;
     renderStudyPath();
-    showToast(`Continuando en Lección #${target.id}: ${target.title}`);
+    showToast(`Continuando en Lección ${target.id}: ${target.title}`);
+  });
+
+  // Task filters
+  document.getElementById("task-filter-group").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.taskFilter = btn.dataset.filter;
+    document.querySelectorAll("#task-filter-group .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderChecklist();
+  });
+  document.getElementById("task-search").addEventListener("input", (e) => {
+    state.taskSearch = e.target.value;
+    renderChecklist();
+  });
+  document.getElementById("day-pills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".day-pill");
+    if (!btn) return;
+    state.selectedDay = btn.dataset.day;
+    renderChecklist();
+  });
+
+  // New task form
+  const newForm = document.getElementById("new-task-form");
+  document.getElementById("open-new-task").addEventListener("click", () => newForm.classList.toggle("hidden"));
+  document.getElementById("cancel-new-task").addEventListener("click", () => newForm.classList.add("hidden"));
+  newForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const day_num = Number(document.getElementById("new-task-day").value);
+    const title_md = document.getElementById("new-task-title").value;
+    const details_md = document.getElementById("new-task-details").value;
+    const is_oral = document.getElementById("new-task-oral").checked;
+
+    await apiFetch("/api/tasks", {
+      method: "POST",
+      body: JSON.stringify({ day_num, title_md, details_md, is_oral }),
+    });
+    newForm.reset();
+    newForm.classList.add("hidden");
+    showToast("Tarea guardada en PostgreSQL");
+    await loadState();
   });
 
   // Concept filters
@@ -781,18 +819,15 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCompliance();
   });
 
-  // PDF page jumps
+  // PDF jumps
   document.querySelectorAll("[data-page]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const p = btn.dataset.page;
-      const frame = document.getElementById("pdf-iframe");
-      frame.src = `/files/eisi.pdf#page=${p}`;
+      document.getElementById("pdf-iframe").src = `/files/eisi.pdf#page=${btn.dataset.page}`;
     });
   });
 
-  // Global delegated clicks & changes
+  // Global delegated clicks
   document.body.addEventListener("click", async (e) => {
-    // Copy file path chip
     const copyChip = e.target.closest(".js-copy-path");
     if (copyChip) {
       const p = copyChip.dataset.path;
@@ -801,112 +836,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Open EISI PDF tab
     if (e.target.closest(".js-open-eisi")) {
       e.preventDefault();
       switchTab("pdf");
       return;
     }
 
-    // Toggle task note box
-    const noteBtn = e.target.closest(".js-toggle-note");
-    if (noteBtn) {
-      const id = noteBtn.dataset.id;
-      if (state.openTaskNotes.has(id)) state.openTaskNotes.delete(id);
-      else state.openTaskNotes.add(id);
-      renderChecklist();
-      return;
-    }
-
-    // Save task note
-    const saveNoteBtn = e.target.closest(".js-save-task-note");
-    if (saveNoteBtn) {
-      const id = saveNoteBtn.dataset.id;
-      const ta = document.querySelector(`.js-task-note-input[data-id="${id}"]`);
-      const notes = ta ? ta.value : "";
-      await apiFetch(`/api/tasks/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ notes }),
-      });
-      const item = state.data.tasks.find((t) => t.id === id);
-      if (item) item.notes = notes;
-      showToast("Apunte guardado en PostgreSQL ✓");
-      renderChecklist();
-      return;
-    }
-
-    // Delete custom task
-    const delBtn = e.target.closest(".js-delete-task");
-    if (delBtn) {
-      const id = delBtn.dataset.id;
-      await apiFetch(`/api/tasks/${id}`, { method: "DELETE" });
-      showToast("Tarea eliminada");
-      await loadState();
-      return;
-    }
-
-    // Mark/unmark entire day
-    const dayBatchBtn = e.target.closest(".js-toggle-day");
-    if (dayBatchBtn) {
-      const day_num = Number(dayBatchBtn.dataset.day);
-      const completed = dayBatchBtn.dataset.target === "true";
-      await apiFetch("/api/days/batch", {
-        method: "POST",
-        body: JSON.stringify({ day_num, completed }),
-      });
-      state.data.tasks.forEach((t) => {
-        if (t.day_num === day_num) t.completed = completed;
-      });
-      renderAll();
-      showToast(`Día ${day_num} actualizado ✓`);
-      return;
-    }
-
-    // Concept status
-    const cStatusBtn = e.target.closest(".js-concept-status");
-    if (cStatusBtn) {
-      const id = Number(cStatusBtn.dataset.id);
-      const status = cStatusBtn.dataset.status;
-      await apiFetch(`/api/concepts/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ status }),
-      });
-      const item = state.data.concepts.find((c) => c.id === id);
-      if (item) item.status = status;
-      recomputeStatsLocal();
-      renderKPIs();
-      renderConcepts();
-      showToast(`Concepto #${id}: ${status} ✓`);
-      return;
-    }
-
-    // Toggle concept note
-    const cNoteToggle = e.target.closest(".js-toggle-concept-note");
-    if (cNoteToggle) {
-      const id = Number(cNoteToggle.dataset.id);
-      if (state.openConceptNotes.has(id)) state.openConceptNotes.delete(id);
-      else state.openConceptNotes.add(id);
-      renderConcepts();
-      return;
-    }
-
-    // Save concept note
-    const cNoteSave = e.target.closest(".js-save-concept-note");
-    if (cNoteSave) {
-      const id = Number(cNoteSave.dataset.id);
-      const ta = document.querySelector(`.js-concept-note-input[data-id="${id}"]`);
-      const notes = ta ? ta.value : "";
-      await apiFetch(`/api/concepts/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ notes }),
-      });
-      const item = state.data.concepts.find((c) => c.id === id);
-      if (item) item.notes = notes;
-      showToast("Apunte de concepto guardado ✓");
-      return;
-    }
-
-    // Study path interactions
     const railItem = e.target.closest(".rail-item, .js-select-lesson");
     if (railItem) {
       state.selectedLessonId = Number(railItem.dataset.lessonId);
@@ -919,16 +854,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (lessonStatusBtn) {
       const id = Number(lessonStatusBtn.dataset.id);
       const status = lessonStatusBtn.dataset.status;
-      await apiFetch(`/api/study-path/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ status }),
-      });
+      await apiFetch(`/api/study-path/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
       const item = (state.data.study_path || []).find((l) => l.id === id);
       if (item) item.status = status;
       recomputeStatsLocal();
       renderKPIs();
       renderStudyPath();
-      showToast(`Lección #${id}: ${status} ✓`);
+      showToast(`Lección ${id}: ${status}`);
       return;
     }
 
@@ -936,19 +868,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (completeNextBtn) {
       const id = Number(completeNextBtn.dataset.id);
       const nextId = Number(completeNextBtn.dataset.next);
-      await apiFetch(`/api/study-path/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ status: "dominado" }),
-      });
+      await apiFetch(`/api/study-path/${id}`, { method: "PATCH", body: JSON.stringify({ status: "dominado" }) });
       const item = (state.data.study_path || []).find((l) => l.id === id);
       if (item) item.status = "dominado";
       if (nextId > 0) {
         const nextItem = (state.data.study_path || []).find((l) => l.id === nextId);
         if (nextItem && nextItem.status === "pendiente") {
-          await apiFetch(`/api/study-path/${nextId}`, {
-            method: "PATCH",
-            body: JSON.stringify({ status: "en_curso" }),
-          });
+          await apiFetch(`/api/study-path/${nextId}`, { method: "PATCH", body: JSON.stringify({ status: "en_curso" }) });
           nextItem.status = "en_curso";
         }
         state.selectedLessonId = nextId;
@@ -958,7 +884,7 @@ document.addEventListener("DOMContentLoaded", () => {
       recomputeStatsLocal();
       renderKPIs();
       renderStudyPath();
-      showToast(nextId > 0 ? `Lección #${id} dominada → avanzando a #${nextId} ✓` : "¡Ruta secuencial completada! 🏆");
+      showToast(nextId > 0 ? `Lección ${id} dominada. Continuando con ${nextId}` : "Ruta secuencial completada");
       return;
     }
 
@@ -974,13 +900,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const id = Number(saveLessonNoteBtn.dataset.id);
       const ta = document.querySelector(`.js-lesson-note-input[data-id="${id}"]`);
       const notes = ta ? ta.value : "";
-      await apiFetch(`/api/study-path/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ notes }),
-      });
+      await apiFetch(`/api/study-path/${id}`, { method: "PATCH", body: JSON.stringify({ notes }) });
       const item = (state.data.study_path || []).find((l) => l.id === id);
       if (item) item.notes = notes;
-      showToast(`Apunte de Lección #${id} guardado ✓`);
+      showToast(`Apunte de lección ${id} guardado`);
       return;
     }
 
@@ -999,53 +922,120 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const jumpChange = e.target.closest(".js-jump-change");
-    if (jumpChange) {
+    if (e.target.closest(".js-jump-change")) {
       switchTab("changes");
       return;
     }
 
-    // Reveal masked defense in quiz mode
+    const noteBtn = e.target.closest(".js-toggle-note");
+    if (noteBtn) {
+      const id = noteBtn.dataset.id;
+      if (state.openTaskNotes.has(id)) state.openTaskNotes.delete(id);
+      else state.openTaskNotes.add(id);
+      renderChecklist();
+      return;
+    }
+
+    const saveNoteBtn = e.target.closest(".js-save-task-note");
+    if (saveNoteBtn) {
+      const id = saveNoteBtn.dataset.id;
+      const ta = document.querySelector(`.js-task-note-input[data-id="${id}"]`);
+      const notes = ta ? ta.value : "";
+      await apiFetch(`/api/tasks/${id}`, { method: "PATCH", body: JSON.stringify({ notes }) });
+      const item = state.data.tasks.find((t) => t.id === id);
+      if (item) item.notes = notes;
+      showToast("Apunte guardado en PostgreSQL");
+      renderChecklist();
+      return;
+    }
+
+    const delBtn = e.target.closest(".js-delete-task");
+    if (delBtn) {
+      await apiFetch(`/api/tasks/${delBtn.dataset.id}`, { method: "DELETE" });
+      showToast("Tarea eliminada");
+      await loadState();
+      return;
+    }
+
+    const dayBatchBtn = e.target.closest(".js-toggle-day");
+    if (dayBatchBtn) {
+      const day_num = Number(dayBatchBtn.dataset.day);
+      const completed = dayBatchBtn.dataset.target === "true";
+      await apiFetch("/api/days/batch", { method: "POST", body: JSON.stringify({ day_num, completed }) });
+      state.data.tasks.forEach((t) => {
+        if (t.day_num === day_num) t.completed = completed;
+      });
+      renderAll();
+      showToast(`Día ${day_num} actualizado`);
+      return;
+    }
+
+    const cStatusBtn = e.target.closest(".js-concept-status");
+    if (cStatusBtn) {
+      const id = Number(cStatusBtn.dataset.id);
+      const status = cStatusBtn.dataset.status;
+      await apiFetch(`/api/concepts/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
+      const item = state.data.concepts.find((c) => c.id === id);
+      if (item) item.status = status;
+      recomputeStatsLocal();
+      renderKPIs();
+      renderConcepts();
+      showToast(`Concepto #${id}: ${status}`);
+      return;
+    }
+
+    const cNoteToggle = e.target.closest(".js-toggle-concept-note");
+    if (cNoteToggle) {
+      const id = Number(cNoteToggle.dataset.id);
+      if (state.openConceptNotes.has(id)) state.openConceptNotes.delete(id);
+      else state.openConceptNotes.add(id);
+      renderConcepts();
+      return;
+    }
+
+    const cNoteSave = e.target.closest(".js-save-concept-note");
+    if (cNoteSave) {
+      const id = Number(cNoteSave.dataset.id);
+      const ta = document.querySelector(`.js-concept-note-input[data-id="${id}"]`);
+      const notes = ta ? ta.value : "";
+      await apiFetch(`/api/concepts/${id}`, { method: "PATCH", body: JSON.stringify({ notes }) });
+      const item = state.data.concepts.find((c) => c.id === id);
+      if (item) item.notes = notes;
+      showToast("Apunte de concepto guardado");
+      return;
+    }
+
     const revealBtn = e.target.closest(".js-reveal-change");
     if (revealBtn) {
       state.revealedChanges.add(Number(revealBtn.dataset.id));
       renderChanges();
-      return;
     }
   });
 
   document.body.addEventListener("change", async (e) => {
-    // Toggle task checkbox
     if (e.target.classList.contains("js-task-check")) {
       const id = e.target.dataset.id;
       const completed = e.target.checked;
-      await apiFetch(`/api/tasks/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ completed }),
-      });
+      await apiFetch(`/api/tasks/${id}`, { method: "PATCH", body: JSON.stringify({ completed }) });
       const item = state.data.tasks.find((t) => t.id === id);
       if (item) item.completed = completed;
       recomputeStatsLocal();
       renderKPIs();
       renderChecklist();
-      showToast(completed ? "Tarea marcada como completada ✓" : "Tarea marcada como pendiente");
+      showToast(completed ? "Tarea completada" : "Tarea marcada como pendiente");
       return;
     }
 
-    // Toggle change mastered
     if (e.target.classList.contains("js-change-mastered")) {
       const id = Number(e.target.dataset.id);
       const mastered = e.target.checked;
-      await apiFetch(`/api/changes/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ mastered }),
-      });
+      await apiFetch(`/api/changes/${id}`, { method: "PATCH", body: JSON.stringify({ mastered }) });
       const item = state.data.changes.find((c) => c.id === id);
       if (item) item.mastered = mastered;
       recomputeStatsLocal();
       renderKPIs();
       renderChanges();
-      showToast(mastered ? `Cambio #${id} listo para defender ✓` : `Cambio #${id} pendiente`);
+      showToast(mastered ? `Cambio #${id} marcado como dominado` : `Cambio #${id} pendiente`);
     }
   });
 

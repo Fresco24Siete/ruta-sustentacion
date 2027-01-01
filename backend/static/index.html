@@ -1,117 +1,158 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ruta de Sustentación AVA — Plan Oficial EISI pg1435</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <div class="brand-badge">UIS · EISI · 41333</div>
-        <div>
-          <h1>Ruta de Sustentación — Proyecto AVA</h1>
-          <p class="subtitle">Auditoría, conceptos y plan diario frente al Plan Oficial EISI (<code>pg1435</code>)</p>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+        </span>
+        <div class="brand-copy">
+          <h1>Ruta de Sustentación: Proyecto AVA</h1>
+          <p class="subtitle">Curso <code>41333</code> · Ingeniería en IA (EISI, UIS) · Radicado <code>pg1435</code></p>
         </div>
       </div>
+
       <div class="topbar-actions">
-        <span id="db-status" class="status-pill status-ok" title="Todo tu progreso se guarda en PostgreSQL local">
-          <span class="dot"></span> PostgreSQL activo
+        <span id="db-status" class="status-pill" title="Todo tu progreso se guarda en PostgreSQL local">
+          <span class="dot" aria-hidden="true"></span>
+          <span>PostgreSQL activo</span>
         </span>
-        <button id="theme-toggle" class="btn btn-ghost" type="button" title="Cambiar tema claro/oscuro">
-          ☀️ / 🌙
+        <button id="theme-toggle" class="btn btn-ghost btn-icon-label" type="button" title="Cambiar entre modo claro editorial y modo oscuro de estudio">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="theme-label">Oscuro</span>
         </button>
       </div>
+    </div>
+
+    <!-- Unified Masthead Telemetry Strip (Swiss precision, zero card bloat) -->
+    <div class="telemetry-strip" aria-label="Resumen de avance en sustentación">
+      <div class="container telemetry-grid">
+        <div class="metric-cell">
+          <div class="metric-top">
+            <span class="metric-name">Ruta Secuencial</span>
+            <strong id="kpi-path-num" class="metric-val">0 / 18</strong>
+          </div>
+          <div class="meter-track"><div id="kpi-path-bar" class="meter-fill fill-accent" style="width:0%"></div></div>
+          <span id="kpi-path-pct" class="metric-meta">0% dominado</span>
+        </div>
+
+        <div class="metric-cell">
+          <div class="metric-top">
+            <span class="metric-name">Checklist 10 Días</span>
+            <strong id="kpi-tasks-num" class="metric-val">0 / 0</strong>
+          </div>
+          <div class="meter-track"><div id="kpi-tasks-bar" class="meter-fill fill-accent" style="width:0%"></div></div>
+          <span id="kpi-tasks-pct" class="metric-meta">0% completado</span>
+        </div>
+
+        <div class="metric-cell">
+          <div class="metric-top">
+            <span class="metric-name">Práctica Oral</span>
+            <strong id="kpi-oral-num" class="metric-val">0 / 0</strong>
+          </div>
+          <div class="meter-track"><div id="kpi-oral-bar" class="meter-fill fill-amber" style="width:0%"></div></div>
+          <span id="kpi-oral-pct" class="metric-meta">Preguntas de jurado</span>
+        </div>
+
+        <div class="metric-cell">
+          <div class="metric-top">
+            <span class="metric-name">Conceptos</span>
+            <strong id="kpi-concepts-num" class="metric-val">0 / 24</strong>
+          </div>
+          <div class="meter-track"><div id="kpi-concepts-bar" class="meter-fill fill-blue" style="width:0%"></div></div>
+          <span id="kpi-concepts-pct" class="metric-meta">0 en repaso</span>
+        </div>
+
+        <div class="metric-cell">
+          <div class="metric-top">
+            <span class="metric-name">Cambios EISI</span>
+            <strong id="kpi-changes-num" class="metric-val">0 / 7</strong>
+          </div>
+          <div class="meter-track"><div id="kpi-changes-bar" class="meter-fill fill-ink" style="width:0%"></div></div>
+          <span id="kpi-changes-pct" class="metric-meta">Plan vs. Realidad</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-shell">
+      <nav class="container tabs-nav" role="tablist" aria-label="Secciones de preparación">
+        <button class="tab-btn active" data-tab="studypath" type="button" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+          <span>Ruta Secuencial</span>
+          <span class="tab-count">18</span>
+        </button>
+        <button class="tab-btn" data-tab="checklist" type="button" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Checklist Diario</span>
+        </button>
+        <button class="tab-btn" data-tab="concepts" type="button" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Glosario de Conceptos</span>
+          <span class="tab-count">24</span>
+        </button>
+        <button class="tab-btn" data-tab="changes" type="button" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+          <span>Cambios vs. Plan EISI</span>
+          <span class="tab-count">7</span>
+        </button>
+        <button class="tab-btn" data-tab="compliance" type="button" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Cumplimiento y Tareas</span>
+        </button>
+        <button class="tab-btn" data-tab="pdf" type="button" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Plan Oficial PDF</span>
+        </button>
+      </nav>
     </div>
   </header>
 
   <main class="container main-content">
-    <!-- KPI Progress Cards -->
-    <section class="kpi-grid kpi-grid-5" aria-label="Resumen de progreso">
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">Ruta Secuencial</span>
-          <strong id="kpi-path-num" class="kpi-num">0 / 18</strong>
-        </div>
-        <div class="progress-track"><div id="kpi-path-bar" class="progress-fill fill-cyan" style="width:0%"></div></div>
-        <span id="kpi-path-pct" class="kpi-foot">0 en curso</span>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">Checklist 10 Días</span>
-          <strong id="kpi-tasks-num" class="kpi-num">0 / 0</strong>
-        </div>
-        <div class="progress-track"><div id="kpi-tasks-bar" class="progress-fill fill-emerald" style="width:0%"></div></div>
-        <span id="kpi-tasks-pct" class="kpi-foot">0% completado</span>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">Práctica Oral / Jurado</span>
-          <strong id="kpi-oral-num" class="kpi-num">0 / 0</strong>
-        </div>
-        <div class="progress-track"><div id="kpi-oral-bar" class="progress-fill fill-amber" style="width:0%"></div></div>
-        <span id="kpi-oral-pct" class="kpi-foot">Preguntas de defensa</span>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">Conceptos Dominados</span>
-          <strong id="kpi-concepts-num" class="kpi-num">0 / 24</strong>
-        </div>
-        <div class="progress-track"><div id="kpi-concepts-bar" class="progress-fill fill-blue" style="width:0%"></div></div>
-        <span id="kpi-concepts-pct" class="kpi-foot">0 en repaso</span>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">Cambios Defendidos</span>
-          <strong id="kpi-changes-num" class="kpi-num">0 / 7</strong>
-        </div>
-        <div class="progress-track"><div id="kpi-changes-bar" class="progress-fill fill-purple" style="width:0%"></div></div>
-        <span id="kpi-changes-pct" class="kpi-foot">Plan EISI vs. Realidad</span>
-      </div>
-    </section>
-
-    <!-- Important Alert Banner -->
-    <details id="alert-box" class="alert-banner" open>
+    <!-- Collapsible EISI Reference Callout (collapsed by default so workspace leads immediately) -->
+    <details id="alert-box" class="alert-banner">
       <summary class="alert-summary">
-        <span>📌 <strong>Puntos Clave del Plan Oficial EISI</strong> (<code>pg1435</code>)</span>
-        <span class="alert-toggle-hint">Mostrar / ocultar</span>
+        <span class="alert-summary-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span><strong>Ejes de referencia del Plan Oficial EISI</strong> (<code>pg1435</code>) para el día de la sustentación</span>
+        </span>
+        <span class="alert-toggle-hint">Desplegar resumen</span>
       </summary>
       <div id="alert-content" class="alert-body"></div>
     </details>
 
-    <!-- Navigation Tabs -->
-    <nav class="tabs-nav" role="tablist">
-      <button class="tab-btn active" data-tab="studypath" type="button">🧭 Ruta Secuencial (18)</button>
-      <button class="tab-btn" data-tab="checklist" type="button">📅 Checklist Día a Día</button>
-      <button class="tab-btn" data-tab="concepts" type="button">🧠 Conceptos (24)</button>
-      <button class="tab-btn" data-tab="changes" type="button">⚖️ Qué Cambió vs. Plan EISI (7)</button>
-      <button class="tab-btn" data-tab="compliance" type="button">📊 Qué se Cumplió y Tareas EISI</button>
-      <button class="tab-btn" data-tab="pdf" type="button">📄 Plan Oficial EISI (PDF)</button>
-    </nav>
-
     <!-- TAB 0: SEQUENTIAL CONNECTED STUDY PATH -->
     <section id="tab-studypath" class="tab-panel active">
-      <div class="toolbar">
-        <div class="studypath-top-row">
-          <div class="segmented" id="study-stage-group">
-            <button class="seg-btn active" data-stage="all" type="button">Todas las etapas (18)</button>
-            <button class="seg-btn" data-stage="1" type="button">1 · Problema y Pedagogía</button>
-            <button class="seg-btn" data-stage="2" type="button">2 · HTTPS y LTI</button>
-            <button class="seg-btn" data-stage="3" type="button">3 · Docker y Redes</button>
-            <button class="seg-btn" data-stage="4" type="button">4 · nbgrader y Motores</button>
-            <button class="seg-btn" data-stage="5" type="button">5 · Telemetría, Go e IA</button>
-            <button class="seg-btn" data-stage="6" type="button">6 · Estadística y Cierre</button>
+      <div class="control-bar">
+        <div class="segmented" id="study-stage-group" role="group" aria-label="Filtrar por etapa">
+          <button class="seg-btn active" data-stage="all" type="button">Todas (18)</button>
+          <button class="seg-btn" data-stage="1" type="button">1 · Problema</button>
+          <button class="seg-btn" data-stage="2" type="button">2 · HTTPS y LTI</button>
+          <button class="seg-btn" data-stage="3" type="button">3 · Docker y Redes</button>
+          <button class="seg-btn" data-stage="4" type="button">4 · nbgrader y Motores</button>
+          <button class="seg-btn" data-stage="5" type="button">5 · Telemetría, Go e IA</button>
+          <button class="seg-btn" data-stage="6" type="button">6 · Estadística</button>
+        </div>
+        <div class="control-bar-right">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="study-search" class="search-input" type="search" placeholder="Buscar protocolo, término o archivo (OAuth, HMAC, AST, Hake...)" />
           </div>
-          <div class="studypath-actions-row">
-            <input id="study-search" class="search-input" type="search" placeholder="Buscar protocolo o término (ej. OAuth, HMAC, AST, sendBeacon, Hake, Caddy...)" />
-            <button id="study-resume-btn" class="btn btn-primary" type="button">▶ Continuar donde iba</button>
-          </div>
+          <button id="study-resume-btn" class="btn btn-primary" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Continuar ruta</span>
+          </button>
         </div>
       </div>
 
@@ -123,43 +164,45 @@
 
     <!-- TAB 1: CHECKLIST -->
     <section id="tab-checklist" class="tab-panel">
-      <div class="toolbar">
+      <div class="control-bar control-bar-stacked">
         <div id="day-pills" class="pills-row"></div>
         <div class="filters-row">
           <div class="segmented" id="task-filter-group">
             <button class="seg-btn active" data-filter="all" type="button">Todas</button>
             <button class="seg-btn" data-filter="pending" type="button">Pendientes</button>
             <button class="seg-btn" data-filter="done" type="button">Completadas</button>
-            <button class="seg-btn" data-filter="oral" type="button">🎤 Solo Oral / Jurado</button>
+            <button class="seg-btn" data-filter="oral" type="button">Solo Oral / Jurado</button>
           </div>
-          <input id="task-search" class="search-input" type="search" placeholder="Filtrar tareas (ej. LTI, Hake, DARA, AST, Gemini...)" />
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="task-search" class="search-input" type="search" placeholder="Filtrar tareas (LTI, Hake, DARA, AST, Gemini...)" />
+          </div>
           <button id="open-new-task" class="btn btn-primary" type="button">+ Nueva tarea</button>
         </div>
       </div>
 
-      <!-- Modal / Inline form for adding a custom task -->
-      <form id="new-task-form" class="card new-task-card hidden">
-        <h3>Agregar tarea personalizada a tu preparación</h3>
+      <form id="new-task-form" class="surface-panel new-task-card hidden">
+        <h2>Agregar tarea personalizada</h2>
         <div class="form-grid">
           <label>
             Día / Bloque
             <select id="new-task-day" class="input-control">
-              <option value="1">Día 1 — Plan EISI y DARA</option>
-              <option value="2">Día 2 — OE1-OE3 y Selección A3.2</option>
-              <option value="3">Día 3 — Redes, Docker y Tailscale</option>
-              <option value="4">Día 4 — Moodle y LTI 1.1 vs 1.3</option>
-              <option value="5">Día 5 — nbgrader, nbexchange y Tornado</option>
-              <option value="6">Día 6 — Cuadernillos, ava_motor y pseudo_uis</option>
-              <option value="7">Día 7 — Telemetría JS, Go y HMAC</option>
-              <option value="8">Día 8 — Microcompetencias y N1/N2/N3</option>
-              <option value="9">Día 9 — Tutor IA, Piloto y Anexo B</option>
-              <option value="10">Día 10 — Simulacro General</option>
-              <option value="11" selected>Día Extra — Tareas Propias Pre-Sustentación</option>
+              <option value="1">Día 1: Plan EISI y DARA</option>
+              <option value="2">Día 2: OE1-OE3 y Selección A3.2</option>
+              <option value="3">Día 3: Redes, Docker y Tailscale</option>
+              <option value="4">Día 4: Moodle y LTI 1.1 vs 1.3</option>
+              <option value="5">Día 5: nbgrader, nbexchange y Tornado</option>
+              <option value="6">Día 6: Cuadernillos, ava_motor y pseudo_uis</option>
+              <option value="7">Día 7: Telemetría JS, Go y HMAC</option>
+              <option value="8">Día 8: Microcompetencias y N1/N2/N3</option>
+              <option value="9">Día 9: Tutor IA, Piloto y Anexo B</option>
+              <option value="10">Día 10: Simulacro General</option>
+              <option value="11" selected>Día Extra: Tareas Propias Pre-Sustentación</option>
             </select>
           </label>
           <label class="checkbox-inline">
             <input type="checkbox" id="new-task-oral" />
-            <span>Marcar como pregunta oral / simulacro de jurado (🎤)</span>
+            <span>Marcar como pregunta oral / simulacro de jurado</span>
           </label>
         </div>
         <label>
@@ -181,7 +224,7 @@
 
     <!-- TAB 2: CONCEPTS -->
     <section id="tab-concepts" class="tab-panel">
-      <div class="toolbar">
+      <div class="control-bar control-bar-stacked">
         <div class="filters-row">
           <div class="segmented" id="concept-block-group">
             <button class="seg-btn active" data-block="all" type="button">Todos (24)</button>
@@ -192,12 +235,15 @@
             <button class="seg-btn" data-block="Bloque E" type="button">E · Estadística Anexo B</button>
           </div>
           <div class="segmented" id="concept-status-group">
-            <button class="seg-btn active" data-status="all" type="button">Cualquier estado</button>
-            <button class="seg-btn" data-status="pendiente" type="button">⏳ Pendientes</button>
-            <button class="seg-btn" data-status="repasar" type="button">🔄 En repaso</button>
-            <button class="seg-btn" data-status="dominado" type="button">✅ Dominados</button>
+            <button class="seg-btn active" data-status="all" type="button">Todos los estados</button>
+            <button class="seg-btn" data-status="pendiente" type="button">Pendientes</button>
+            <button class="seg-btn" data-status="repasar" type="button">En repaso</button>
+            <button class="seg-btn" data-status="dominado" type="button">Dominados</button>
           </div>
-          <input id="concept-search" class="search-input" type="search" placeholder="Buscar término (ej. validez de constructo, Hake, Wilcoxon, SHA-256, XSRF...)" />
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="concept-search" class="search-input" type="search" placeholder="Buscar término (validez de constructo, Hake, Wilcoxon, SHA-256, XSRF...)" />
+          </div>
         </div>
       </div>
       <div id="concepts-container" class="concepts-grid"></div>
@@ -205,17 +251,17 @@
 
     <!-- TAB 3: CHANGES VS EISI PLAN -->
     <section id="tab-changes" class="tab-panel">
-      <div class="card section-intro-card">
+      <div class="section-intro">
         <div class="intro-flex">
           <div>
-            <h2>Los 7 Puntos que Quedaron Distintos al Plan Oficial EISI (<code>pg1435</code>)</h2>
+            <h2>Los 7 Puntos Distintos al Plan Oficial EISI (<code>pg1435</code>)</h2>
             <p class="muted">
-              Como la selección tecnológica quedó abierta para la Fase 3 (<code>A3.2</code>), estos <strong>7 puntos</strong> son los únicos ajustes reales frente al Plan Oficial EISI (<code>pg1435</code>).
+              La selección tecnológica quedó abierta para la Fase 3 (<code>A3.2</code>). Estos <strong>7 ajustes concretos</strong> son los puntos clave que debes saber defender con solvencia ante el jurado.
             </p>
           </div>
           <label class="quiz-mode-toggle">
             <input type="checkbox" id="jury-quiz-mode" />
-            <span>🎯 <strong>Modo Simulacro Jurado</strong> (ocultar respuestas)</span>
+            <span><strong>Modo Simulacro Jurado</strong> (ocultar respuestas sugeridas)</span>
           </label>
         </div>
       </div>
@@ -224,17 +270,17 @@
 
     <!-- TAB 4: COMPLIANCE & EISI ACTIVITIES -->
     <section id="tab-compliance" class="tab-panel">
-      <div class="card">
-        <h2>1. Veredicto Ejecutivo por Objetivo Específico (<code>OE1</code> – <code>OE4</code>)</h2>
+      <section class="editorial-section">
+        <h2>Veredicto Ejecutivo por Objetivo Específico (<code>OE1</code> – <code>OE4</code>)</h2>
         <p id="diagnosis-text" class="diagnosis-lead"></p>
         <div id="objectives-container" class="oe-grid"></div>
-      </div>
+      </section>
 
-      <div class="card">
-        <h2>2. Flujo Comparativo: Marco Plan EISI (<code>pg1435</code>) vs. Arquitectura Real en Producción</h2>
+      <section class="editorial-section">
+        <h2>Marco Plan EISI (<code>pg1435</code>) vs. Arquitectura Real en Producción</h2>
         <div class="arch-compare">
           <div class="arch-col">
-            <h3>📋 Comprometido en Plan Oficial EISI</h3>
+            <h3>Comprometido en Plan Oficial EISI</h3>
             <ol class="arch-steps">
               <li><strong>F1 (OE1):</strong> Análisis de Moodle-UIS, inventario de extensiones/políticas DSI y brechas frente a microcompetencias.</li>
               <li><strong>F2 (OE2):</strong> Especificación SRS (RF, RNF, Complementarios), criterios de aceptación y matriz de trazabilidad.</li>
@@ -243,21 +289,21 @@
             </ol>
           </div>
           <div class="arch-col arch-col-real">
-            <h3>⚙️ Construido y Desplegado en AVA</h3>
+            <h3>Construido y Desplegado en AVA</h3>
             <ol class="arch-steps">
-              <li><strong>Entrada Institucional:</strong> Moodle-UIS (<code>lms.uis.edu.co</code>) → Lanzamiento SSO <strong>LTI 1.1 (OAuth 1.0a)</strong>.</li>
+              <li><strong>Entrada Institucional:</strong> Moodle-UIS 4.4 (<code>lms.uis.edu.co</code>) → Lanzamiento SSO <strong>LTI 1.1 (OAuth 1.0a)</strong>.</li>
               <li><strong>Borde y Multiusuario:</strong> Caddy 2.8 TLS / <strong>Tailscale Funnel</strong> → JupyterHub 5.5.1 + <code>DockerSpawner</code> (Imagen Alumno aislada de Docente).</li>
               <li><strong>Capa Didáctica (Semanas 01–12):</strong> <code>nbgrader</code> + <code>nbexchange</code> HTTP + <code>ava_motor.py</code> (XP, quices, AST, SHA-256) + intérprete <code>pseudo_uis.py</code>.</li>
-              <li><strong>Backend, IA y Analítica:</strong> Go 1.25 (tokens HMAC) + Tutor Gemini (<code>3.5-flash</code> → <code>flash-lite</code>) + PostgreSQL 16 (niveles <code>N1/N2/N3</code>) + paneles Tornado (<code>/panel</code> y <code>/panel-docente</code>) + piloto real en curso <code>36074</code> (18 alumnos, 696 intentos).</li>
+              <li><strong>Backend, IA y Analítica:</strong> Go 1.25 (tokens HMAC) + Tutor Gemini (<code>3.5-flash</code> → <code>flash-lite</code>) + PostgreSQL 16 (niveles <code>N1/N2/N3</code>) + paneles Tornado (<code>/panel</code> y <code>/panel-docente</code>) + estudio real en <code>2026-2-41333-B01-Barranca</code>.</li>
             </ol>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
+      <section class="editorial-section">
         <div class="section-header-row">
           <div>
-            <h2>3. Las 18 Actividades Oficiales del Plan EISI (<code>A1.1</code> a <code>A4.5</code>)</h2>
+            <h2>Las 18 Actividades Oficiales del Plan EISI (<code>A1.1</code> a <code>A4.5</code>)</h2>
             <p class="muted">Correspondencia exacta con la Tabla 2 (pp. 16–17) y el diagrama de Gantt (Figura 2, p. 19) del Plan EISI.</p>
           </div>
           <div class="segmented" id="phase-filter-group">
@@ -282,11 +328,11 @@
             <tbody id="activities-tbody"></tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <h2>4. Cómo Defender tus Decisiones Tecnológicas (<code>Actividad A3.2</code>)</h2>
-        <p class="muted">Argumentos listos para responder por qué eligieron cada pieza de la arquitectura durante la Fase 3.</p>
+      <section class="editorial-section">
+        <h2>Cómo Defender tus Decisiones Tecnológicas (<code>Actividad A3.2</code>)</h2>
+        <p class="muted">Argumentos listos para responder por qué eligieron cada componente durante la Fase 3.</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -299,12 +345,12 @@
             <tbody id="tech-tbody"></tbody>
           </table>
         </div>
-      </div>
+      </section>
     </section>
 
     <!-- TAB 5: PDF & MD VIEWER -->
     <section id="tab-pdf" class="tab-panel">
-      <div class="card pdf-toolbar-card">
+      <div class="control-bar">
         <div class="pdf-jumps">
           <span class="jump-label">Saltar en el PDF EISI:</span>
           <button class="btn btn-sm" data-page="1" type="button">Resumen (p. 1)</button>
@@ -315,8 +361,8 @@
           <button class="btn btn-sm" data-page="19" type="button">Cronograma Gantt (p. 19)</button>
           <button class="btn btn-sm" data-page="25" type="button">Anexo A: DARA (p. 25)</button>
           <button class="btn btn-sm" data-page="29" type="button">Anexo B: Estadística y PEP (p. 29)</button>
-          <a class="btn btn-sm btn-ghost" href="/files/eisi.pdf" target="_blank" rel="noopener">↗ Abrir PDF aparte</a>
-          <a class="btn btn-sm btn-ghost" href="/files/ruta.md" target="_blank" rel="noopener">↗ Ver RUTA_SUSTENTACION_AVA.md</a>
+          <a class="btn btn-sm btn-ghost" href="/files/eisi.pdf" target="_blank" rel="noopener">Abrir PDF aparte</a>
+          <a class="btn btn-sm btn-ghost" href="/files/ruta.md" target="_blank" rel="noopener">Ver RUTA_SUSTENTACION_AVA.md</a>
         </div>
       </div>
       <div class="pdf-frame-wrap">
